@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+
+test("the Pages entry point displays More Fluent and saves lesson progress", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  const response = await page.goto("./");
+  expect(response.status()).toBe(200);
+  await expect(page).toHaveTitle("More Fluent · English A2 → B2");
+  await expect(page.locator(".brand")).toHaveText("MORE FLUENT.");
+  await expect(page.locator("footer")).toContainText("More Fluent.");
+  await expect(page.locator("#totalDone")).toHaveText("0 / 300");
+
+  await page.locator("#sessionMinutes").fill("50");
+  await page.locator("#sessionNotes").fill("Practised asking follow-up questions.");
+  for (const checkbox of await page.locator("[data-done]").all()) {
+    await checkbox.check();
+  }
+  await page.locator("#completeSession").click();
+  await expect(page.locator("#totalDone")).toHaveText("1 / 300");
+
+  await page.reload();
+  await expect(page.locator("#sessionMinutes")).toHaveValue("50");
+  await expect(page.locator("#sessionNotes")).toHaveValue("Practised asking follow-up questions.");
+  await expect(page.locator("#totalDone")).toHaveText("1 / 300");
+  expect(errors).toEqual([]);
+});
+
+test("the Pages URL and index work offline after the first visit", async ({ page, context }) => {
+  await page.goto("./");
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL))
+    .toMatch(/\/more-fluent\/sw\.js$/);
+  await page.locator("#sessionNotes").fill("Saved before going offline.");
+
+  await context.setOffline(true);
+  try {
+    await page.goto("./?offline=1");
+    await expect(page.locator("#sessionNotes")).toHaveValue("Saved before going offline.");
+    await page.locator("#sessionMinutes").fill("45");
+    await page.goto("index.html");
+    await expect(page.locator("#sessionMinutes")).toHaveValue("45");
+  } finally {
+    await context.setOffline(false);
+  }
+});
