@@ -75,9 +75,23 @@ applyTheme(storedDiary?.theme);
 .backup-table th,.backup-table td{padding:7px}.backup-table th[scope=row]{font-size:13px}
 @media (max-width:560px){.header-tools{gap:4px}.header-tools .status{font-size:11px;max-width:160px}.grammar-topic{padding:10px}.grammar-rule{grid-template-rows:auto auto auto auto}}
 
+.glossary-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end;gap:10px;margin:14px 0 8px}
+.glossary-group+.glossary-group{margin-top:22px}.glossary-group h3{margin:0 0 8px}
+.glossary-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));align-items:start;gap:8px}
+.glossary-topic{margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--inset);min-width:0}
+.glossary-topic:first-of-type{margin:0}.glossary-topic summary{display:grid;grid-template-columns:1em minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 12px;list-style:none}
+.glossary-topic summary::-webkit-details-marker{display:none}.glossary-topic summary::before{content:'▸';color:var(--accent)}
+.glossary-topic[open] summary::before{content:'▾'}.glossary-topic summary small{display:block;font-weight:400;overflow-wrap:anywhere}
+.glossary-topic summary:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:12px}
+.glossary-links{list-style:none;margin:0;padding:0 10px 10px}.glossary-links li+li{margin-top:4px}
+.glossary-links button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;background:var(--paper)}
+.glossary-links button span{min-width:0;overflow-wrap:anywhere}.glossary-links .glossary-topic-link{color:var(--accent)}
+.grammar-theory-header{margin-bottom:8px}.grammar-topic[id],.grammar-rule[id]{scroll-margin-top:82px}
+.grammar-topic:focus,.grammar-rule:focus{outline:2px solid var(--focus);outline-offset:3px}
+@media (max-width:560px){.glossary-controls{grid-template-columns:minmax(0,1fr) auto}.glossary-search{grid-column:1/-1}}
 </style><script src="grammar.js"></script></head><body><main class="wrap"><header class="top"><div class="brand">FLUENT<span style="color:var(--accent)">.</span></div><div class="header-tools"><div class="status" id="storageStatus" role="status">Локальный дневник</div><button class="mini quiet" id="openBackup">Данные</button></div></header>
 <section class="hero"><div><div class="eyebrow">Персональный языковой цикл / 01</div><h1>Fluent</h1><p class="tagline" lang="en">Speak with Confidence</p><p>Английский A2 → B2 · 60 недель · 5 занятий в неделю · 45–60 минут. От повседневных диалогов до уверенного общения и аргументации.</p></div><div class="hero-stat"><div class="muted">Занятий завершено</div><strong id="totalDone">0 / 300</strong><div class="bar"><span id="totalBar"></span></div><div class="muted" id="heroDetail"></div></div></section>
-<nav class="nav" aria-label="Разделы" role="tablist"><button data-tab="training" role="tab">Занятие</button><button data-tab="progress" role="tab">Прогресс</button><button data-tab="words" role="tab">Словарь</button><button data-tab="guide" role="tab">Методика</button><button data-tab="settings" role="tab">Настройки</button></nav>
+<nav class="nav" aria-label="Разделы" role="tablist"><button data-tab="training" role="tab">Занятие</button><button data-tab="progress" role="tab">Прогресс</button><button data-tab="words" role="tab">Словарь</button><button data-tab="glossary" role="tab" id="glossaryTab" aria-controls="glossary">Глоссарий</button><button data-tab="guide" role="tab">Методика</button><button data-tab="settings" role="tab">Настройки</button></nav>
 <section class="view" id="training" role="tabpanel"><div class="panel"><div class="head"><div><div class="eyebrow">01 / Календарь</div><h2>Выбери занятие</h2><p class="muted">Пять занятий в неделю. Даты можно переносить.</p></div><button id="nextSession" class="primary">Следующее незавершённое</button></div><div class="module-row"><button id="prevModule" aria-label="Предыдущий модуль">←</button><select id="moduleSelect" aria-label="Модуль"></select><button id="nextModule" aria-label="Следующий модуль">→</button></div><div class="week-grid" id="weeks"></div><div class="phase" id="phase"></div><div class="lesson-grid" id="days"></div></div>
 <div class="panel" id="workout"><div class="head"><div><div class="eyebrow" id="workLabel"></div><h2 id="workTitle"></h2><p class="muted" id="workSub"></p></div><span class="pill" id="workStatus"></span></div><div class="grid3"><div class="metric"><small>Блоки</small><strong id="setsCount">0/5</strong></div><div class="metric"><small>Уровень материала</small><strong id="level">A2</strong></div><div class="metric"><small>Время, мин</small><strong>45–60</strong></div></div><div class="bar"><span id="workBar"></span></div>
 <div class="timer" id="timer">
@@ -126,6 +140,18 @@ applyTheme(storedDiary?.theme);
 </div>
 <div class="panel"><h2>Четыре навыка</h2><p class="muted">Последние самооценки на занятиях по каждому направлению.</p><div id="skills" class="skillgrid" style="margin-top:12px"></div></div><div class="panel"><div class="head"><div><h2>Контроль уровня</h2><p class="muted">В начале и каждые 5 недель. Вноси результаты отдельных навыков после внешнего теста или оценки преподавателя.</p></div></div><form id="assessmentForm"><div class="grid"><label class="field">Дата<input type="date" name="date" required></label><label class="field">Источник оценки<input name="source" placeholder="Тест / преподаватель / самооценка" required></label></div><div class="skillgrid" style="margin-top:10px" id="assessmentFields"></div><label class="field" style="margin-top:10px">Комментарий<textarea name="note" placeholder="Баллы, критерии, слабые места"></textarea></label><button class="primary" style="margin-top:10px">Сохранить оценку</button></form><div id="assessments"></div></div><div class="panel"><div class="head"><h2>История занятий</h2><button id="exportCsv">CSV журнала</button></div><div id="history"></div></div></section>
 <section class="view" id="words" role="tabpanel" hidden><div class="panel"><div class="head"><div><div class="eyebrow">03 / Словарь</div><h2>Интервальное повторение</h2><p class="muted">Вспоминай значение до открытия ответа. Затем оцени, насколько легко вспомнилось.</p></div><span class="pill" id="wordCount"></span></div><div class="actions"><button id="flipDirection">EN → RU</button></div><div id="flashcard"></div></div><div class="panel"><h2 id="weekVocabularyTitle">Слова недели</h2><div id="weekVocabulary"></div></div><div class="panel"><h2>Добавить свою карточку</h2><form id="wordForm"><div class="grid" style="margin-top:10px"><label class="field">English<input name="en" required maxlength="150"></label><label class="field">Перевод / значение<input name="ru" required maxlength="300"></label></div><label class="field" style="margin-top:10px">Пример / контекст<input name="example" maxlength="500"></label><button class="primary" style="margin-top:10px">Добавить</button></form></div><div class="panel"><div class="head"><h2>Мои слова</h2><input id="wordSearch" placeholder="Поиск" aria-label="Поиск слов" style="max-width:230px"></div><div id="wordList" class="tablewrap"></div></div></section>
+<section class="view" id="glossary" role="tabpanel" aria-labelledby="glossaryTab" hidden>
+  <div class="panel">
+    <h2>Глоссарий грамматики</h2>
+    <div class="glossary-controls">
+      <label class="field glossary-search">Поиск правила<input type="search" id="glossarySearch" placeholder="Герундий, Past Simple, артикли" autocomplete="off"></label>
+      <label class="field">Раздел<select id="glossarySection"><option value="">Все разделы</option></select></label>
+      <button class="mini quiet" id="resetGlossary" hidden>Сбросить</button>
+    </div>
+    <p class="muted" id="glossaryCount" role="status"></p>
+  </div>
+  <div class="panel" id="glossaryResults"></div>
+</section>
 <section class="view" id="guide" role="tabpanel" hidden><div class="panel prose"><div class="eyebrow">04 / Методика</div><h2>Маршрут A2 → B2</h2><p>60 недель, 300 занятий, 225–300 часов основной самостоятельной практики. Это маршрут, а не гарантия уровня. Cambridge English оценивает разницу между A2 и B2 приблизительно в 300–420 часов управляемого обучения; самостоятельная практика не равнозначна занятиям под руководством преподавателя. Добавляй 15–30 минут английского в день по возможности, а также регулярные разговоры с обратной связью. При необходимости повторяй этапы.</p><div class="tablewrap"><table><thead><tr><th>Недели</th><th>Этап</th><th>Ориентир</th></tr></thead><tbody><tr><td>1–15</td><td>A2 → A2+</td><td>Повседневные ситуации, базовые времена, вопросы, простые рассказы.</td></tr><tr><td>16–30</td><td>A2+ → B1</td><td>Связные рассказы, опыт, планы, решения, мнения.</td></tr><tr><td>31–45</td><td>B1 → B1+</td><td>Аргументация, сложные времена, предположения, формальное общение.</td></tr><tr><td>46–60</td><td>B1+ → B2</td><td>Нюансы, сложные тексты, дискуссии, структурированные письма.</td></tr></tbody></table></div><h3>Ритм недели</h3><div class="tablewrap"><table><tbody><tr><td>Пн · A</td><td>Grammar & Vocabulary</td><td>55 мин</td></tr><tr><td>Вт · B</td><td>Reading & Vocabulary</td><td>55 мин</td></tr><tr><td>Ср · C</td><td>Listening & Pronunciation</td><td>55 мин</td></tr><tr><td>Чт · D</td><td>Speaking</td><td>55 мин</td></tr><tr><td>Пт · E</td><td>Writing & Review</td><td>55 мин</td></tr><tr><td>Сб–Вс</td><td>Дополнительная практика / отдых</td><td>по желанию</td></tr></tbody></table></div><p>Каждый модуль включает четыре недели изучения и одну неделю повторения. В неделю повторения выполни знакомый мини-тест по памяти и примени правила модуля в новых текстах и ситуациях. В первые 15 недель старайся говорить от 1 до 2 минут и писать от 60 до 90 слов. Для B1 ориентир составляет от 2 до 3 минут и от 100 до 140 слов, для B2 от 3 до 5 минут и от 140 до 190 слов. Это учебные ориентиры, не критерии сертификации.</p><h3>Как работать</h3><p>Выполняй задания без переводчика на первом проходе. Проверяй грамматику после ответа, записывай ошибки и собственные примеры. Используй словарь не только для узнавания, но и для самостоятельного воспроизведения. Каждую неделю минимум один раз общайся с реальным собеседником или голосовым тренажёром, получая обратную связь. Повторяй урок, если не можешь использовать материал без подсказок.</p><h3>Как оценивать переход</h3><p>В начале пройди диагностический тест и запиши образцы речи и письма. Каждые пять недель проверяй все четыре навыка на новых материалах. Для перехода к B1/B2 ориентируйся не на количество галочек, а на способность понимать незнакомые тексты, самостоятельно общаться и писать. Сопоставь результаты с внешними заданиями CEFR; для надёжной оценки разговорной речи и письма нужен компетентный проверяющий.</p><div class="warning">Автопроверка в дневнике сравнивает ответы с ключами и может не принять допустимый вариант. Аудио создаётся голосом браузера, если он доступен; это не замена живой речи. Дневник не проверяет автоматически произношение, свободные тексты или уровень CEFR.</div></div><div class="panel prose"><h2>Материалы для практики</h2><p>Встроенные тексты и задания составлены специально для дневника. Для полноценной практики используй также следующие бесплатные разделы (нужен интернет):</p><div id="resources"></div><p><a target="_blank" rel="noopener" href="https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours">Cambridge English — Guided learning hours</a> · <a target="_blank" rel="noopener" href="https://www.cambridgeenglish.org/test-your-english/">Cambridge — Test your English</a> · <a target="_blank" rel="noopener" href="https://www.cambridgeenglish.org/exams-and-tests/first/preparation/">B2 First — материалы подготовки</a></p><h3>Промпт для разговорной практики</h3><p class="english" id="tutorPrompt">Act as my English tutor. My current level is A2 and my goal is B2. Ask me one question at a time about today's topic. Wait for my answer. Correct only important mistakes after I finish, suggest a more natural phrase, and ask a follow-up question. At the end, give me three recurring errors and a short practice task. Adapt the difficulty to my actual answers.</p><button id="copyPrompt">Копировать промпт</button></div></section>
 <section class="view" id="settings" role="tabpanel" hidden><div class="panel prose"><div class="eyebrow">05 / Управление</div><h2>Настройки дневника</h2><p>Данные хранятся в этом браузере и привязаны к адресу дневника. Чтобы перенести записи из локального файла или другого браузера, скачай там резервную копию JSON и импортируй её здесь.</p><label class="field" style="margin-top:12px">Дата первого занятия A<input type="date" id="startDate"></label><p class="muted">Занятия B–E планируются на четыре следующих дня, новый цикл через 7 дней. Фактические даты меняются в уроке.</p><label class="field" style="margin-top:12px">Скорость синтетической озвучки<select id="speechRate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label>
 <label class="field" style="margin-top:12px">Тема оформления<select id="themePreference"><option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
@@ -258,7 +284,7 @@ const labels=['Grammar & Vocabulary','Reading','Listening','Speaking','Writing &
 const moduleNames=['Основы повседневного общения','Быт и самостоятельность','Опыт и коммуникация','Связная речь','Мнения и предположения','Уверенный B1','Работа и аргументация','Гипотезы и процессы','Общество и аналитика','Уверенная дискуссия','Точность и стиль','Закрепление B2'];
 const checkLabels=['5 основных занятий или перенесённый план','Повторить карточки минимум в 3 разных дня','Разобрать минимум 3 собственные ошибки','Послушать живую английскую речь','Поговорить с собеседником / голосовым тренажёром и получить обратную связь','Написать текст и проверить его по критериям'];
 const skillNames=['Reading','Listening','Speaking','Writing'], skillDays=[1,2,3,4];
-const tabs=['training','progress','words','guide','settings'];
+const tabs=['training','progress','words','glossary','guide','settings'];
 const practiceCategories = new Map([
   ['speaking', 'Говорение'], ['listening', 'Аудирование'], ['reading', 'Чтение'],
   ['writing', 'Письмо'], ['language', 'Словарь и грамматика'], ['other', 'Другое'],
@@ -435,14 +461,101 @@ function vocab(week) {
   }).join('')}</ul><button class="mini word-bulk" data-add-words>Сохранить все слова</button></div>`;
 }
 
-function grammarTheory(topics) {
+const glossarySections = {
+  tenses: 'Времена',
+  forms: 'Глагольные формы и залог',
+  nouns: 'Существительные, артикли и сравнения',
+  modals: 'Модальные глаголы',
+  conditionals: 'Условные предложения',
+  sentences: 'Порядок слов и придаточные',
+  style: 'Связность и стиль',
+};
+
+function glossaryWords(text) {
+  return text.toLowerCase().normalize('NFKC').replaceAll('ё', 'е').match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+const glossaryIndex = Array.from({length: WEEKS}, (_, index) => index + 1)
+  .filter((week) => !isReview(week))
+  .map((week) => {
+    const [{g}] = weekUnits(week);
+    const [section, title, aliases] = glossaryTopics[g];
+    const topicWords = glossaryWords(`${title} ${g} неделя ${week}`);
+    const rules = grammarCards[g].map(([label, use, formula], index) => ({
+      index,
+      label,
+      words: glossaryWords(`${label} ${use} ${formula} ${aliases[index]}`),
+    }));
+    return {week, title, english: g, section, topicWords, rules};
+  });
+
+$('glossarySection').insertAdjacentHTML('beforeend', Object.entries(glossarySections).map(([id, name]) =>
+  `<option value="${id}">${esc(name)}</option>`).join(''));
+
+function renderGlossary() {
+  const search = $('glossarySearch').value;
+  const terms = glossaryWords(search);
+  const sectionFilter = $('glossarySection').value;
+  const matches = new Map();
+  const includesTerms = (words) => terms.every((term) => words.some((word) => word.startsWith(term)));
+  let topicCount = 0;
+  let ruleCount = 0;
+  for (const topic of glossaryIndex) {
+    if (sectionFilter && sectionFilter !== topic.section) continue;
+    const directMatches = topic.rules.filter(({words}) => includesTerms(words));
+    const rules = directMatches.length ? directMatches
+      : topic.rules.filter(({words}) => includesTerms([...topic.topicWords, ...words]));
+    if (!rules.length) continue;
+    topicCount++;
+    ruleCount += rules.length;
+    if (!matches.has(topic.section)) matches.set(topic.section, []);
+    matches.get(topic.section).push({...topic, rules});
+  }
+  $('resetGlossary').hidden = !search && !sectionFilter;
+  $('glossaryCount').textContent = `Темы: ${topicCount} · Правила: ${ruleCount}`;
+  $('glossaryResults').innerHTML = topicCount ? Object.entries(glossarySections)
+    .filter(([id]) => matches.has(id)).map(([id, name]) =>
+      `<section class="glossary-group"><h3>${esc(name)}</h3><div class="glossary-topics">
+        ${matches.get(id).map((topic) => `<details class="glossary-topic" ${terms.length ? 'open' : ''}>
+          <summary><span>${esc(topic.title)}<small lang="en">${esc(topic.english)}</small></span><span class="pill">Нед. ${topic.week}</span></summary>
+          <ul class="glossary-links"><li><button class="mini glossary-topic-link" data-rule-week="${topic.week}">
+            <span>Открыть всю тему</span><span aria-hidden="true">↗</span></button></li>
+          ${topic.rules.map(({index, label}) => `<li><button class="mini" data-rule-week="${topic.week}" data-rule-index="${index}">
+            <span>${esc(label)}</span><span aria-hidden="true">↗</span></button></li>`).join('')}
+          </ul></details>`).join('')}
+      </div></section>`).join('') : '<p class="empty">Правила не найдены. Измени запрос или выбери другой раздел.</p>';
+}
+
+$('glossarySearch').oninput = renderGlossary;
+$('glossarySection').onchange = renderGlossary;
+$('resetGlossary').onclick = () => {
+  $('glossarySearch').value = '';
+  $('glossarySection').value = '';
+  renderGlossary();
+  $('glossarySearch').focus();
+};
+$('glossaryResults').onclick = (event) => {
+  const button = event.target.closest('[data-rule-week]');
+  if (!button) return;
+  const week = Number(button.dataset.ruleWeek);
+  const index = button.dataset.ruleIndex;
+  selectSession(week, 0);
+  const target = $(index === undefined ? `grammar-topic-${week}` : `grammar-rule-${week}-${index}`);
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: 'start'});
+};
+
+function grammarTheory(topics, week) {
   const review = topics.length > 1;
-  return `<div class="grammar-theory">${topics.map(({g}) => {
+  return `<div class="grammar-theory">
+    <div class="grammar-theory-header"><button class="mini quiet" data-open-glossary>Глоссарий правил</button></div>
+    ${topics.map(({g}) => {
     const {use, form, note, examples} = grammarLessons[g];
-    const cards = grammarCards[g].map(([label, useCase, pattern, example]) => {
+    const cards = grammarCards[g].map(([label, useCase, pattern, example], index) => {
       const formula = pattern.split(' | ').map((part) => `<li>${esc(part)}</li>`).join('');
       const highlighted = example.split('*').map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
-      return `<div class="grammar-rule"><h5>${esc(label)}</h5><p class="rule-purpose">${esc(useCase)}</p>
+      const target = review ? '' : ` id="grammar-rule-${week}-${index}" tabindex="-1"`;
+      return `<div class="grammar-rule"${target}><h5>${esc(label)}</h5><p class="rule-purpose">${esc(useCase)}</p>
         <ul class="rule-formula" aria-label="Схема">${formula}</ul><p class="rule-example" lang="en">${highlighted}</p></div>`;
     }).join('');
     const content = `<div class="grammar-rules">${cards}</div><p class="grammar-tip"><strong>Обрати внимание.</strong> ${esc(note)}</p>
@@ -451,7 +564,7 @@ function grammarTheory(topics) {
       </dl><ul class="grammar-examples" lang="en">${examples.map((example) => `<li>${esc(example)}</li>`).join('')}</ul></details>`;
     const heading = `<h4 lang="en">${esc(g)}</h4>`;
     return review ? `<details class="grammar-topic grammar-review"><summary>${heading}</summary>${content}</details>`
-      : `<section class="grammar-topic">${heading}${content}</section>`;
+      : `<section class="grammar-topic" id="grammar-topic-${week}" tabindex="-1">${heading}${content}</section>`;
   }).join('')}</div>`;
 }
 
@@ -486,7 +599,7 @@ function extraGrammarPractice(week) {
 }
 function textBlock(x){return `<div class="english" lang="en">${esc(x)}</div>`;}
 function lesson(w,d){const us=weekUnits(w),u=us[0],review=reviewFor(w),target=w<=15?'60–90':w<=35?'100–140':'140–190',talk=w<=15?'1–2':w<=35?'2–3':'3–5',topic=review?.topic ?? u.t;const warm=task(0,5,'Разминка и повторение',p('Вспомни 5 выражений с предыдущего занятия без подсказок. Открой раздел «Словарь» и повтори карточки, срок которых наступил.')+response('warm','Что удалось вспомнить?'));
-if(d===0)return warm+task(1,12,review?'Справочник по четырём темам':'Грамматика: правило и примеры',(review?p('Начни с мини-теста по памяти, затем проверь себя по правилам.'): '')+grammarTheory(us))+task(2,15,'Практика с автопроверкой',quiz(w,d)+extraGrammarPractice(w))+task(3,13,'Активный словарь',vocab(w)+p('Закрой перевод и произнеси значения. Составь минимум пять собственных предложений, используя слова и грамматику недели.')+response('sentences'))+task(4,10,'Перенос в речь',textBlock(review?.grammar ?? u.s)+p('Расскажи вслух, не читая. Переформулируй минимум три предложения: вопрос, отрицание и утверждение. Запиши сложные места.')+response('reflection'));
+if(d===0)return warm+task(1,12,review?'Справочник по четырём темам':'Грамматика: правило и примеры',(review?p('Начни с мини-теста по памяти, затем проверь себя по правилам.'): '')+grammarTheory(us,w))+task(2,15,'Практика с автопроверкой',quiz(w,d)+extraGrammarPractice(w))+task(3,13,'Активный словарь',vocab(w)+p('Закрой перевод и произнеси значения. Составь минимум пять собственных предложений, используя слова и грамматику недели.')+response('sentences'))+task(4,10,'Перенос в речь',textBlock(review?.grammar ?? u.s)+p('Расскажи вслух, не читая. Переформулируй минимум три предложения: вопрос, отрицание и утверждение. Запиши сложные места.')+response('reflection'));
 if(d===1)return warm+task(1,15,'Чтение: смысл и детали',p('Прочитай учебный текст без словаря. Сформулируй главную мысль одним предложением и выпиши три факта.')+textBlock(review?.reading ?? u.reading)+response('reading','Main idea + three details'))+task(2,10,'Работа с текстом',p('Найди примеры грамматики недели. Выпиши 5 незнакомых слов или сочетаний, догадайся о значении и только потом проверь. Придумай три вопроса к тексту и ответь на них.')+response('analysis'))+task(3,15,'Новый текст из внешнего источника',p(`${link('reading',w)}. Выбери незнакомый текст по уровню, выполни задания на сайте и запиши результат. Если интернет недоступен, перечитай встроенный текст и письменно перескажи его без оригинала.`)+response('external','Название текста, результат, ошибки'))+task(4,10,'Пересказ и словарь',p('Перескажи текст своими словами, затем выскажи мнение по теме. Используй пять слов недели.')+vocab(w)+response('summary'));
 if(d===2)return warm+task(1,12,'Аудирование без текста',p('Прослушай запись дважды: первый раз — общий смысл, второй — детали. Не открывай расшифровку заранее. Запиши, о чём речь и какие детали услышал(а).')+lessonAudio(w).map((audio,i)=>`<div class="actions" style="margin:8px 0"><button class="mini primary" data-audio="${i}">▶ Аудио ${i+1}</button><button class="mini" data-stop-audio>Стоп</button></div><details><summary>Расшифровка ${i+1} (после прослушивания)</summary>${textBlock(audio)}</details>`).join('')+response('listen','Main idea + details'))+task(2,10,'Диктант и произношение',p('Прослушай ещё раз, запиши предложения по памяти. Открой расшифровку, сравни, отметь пропуски и окончания. Повтори за голосом 3 раза, обращая внимание на ритм и ударение.')+response('dictation'))+task(3,18,'Живая речь: внешнее аудио',p(`${link('listening',w)}. Выбери незнакомую запись, прослушай дважды, выполни задания и отметь результат. Офлайн: повтори встроенное аудио, меняя скорость в настройках, и сделай устный пересказ.`)+response('external','Название записи, результат, новые выражения'))+task(4,10,'Shadowing и пересказ',p('Выбери 3–5 предложений из записи, произнеси синхронно с диктором, затем без записи. Сравни свою речь с оригиналом и перескажи содержание.')+response('pronunciation','Какие слова, звуки, ударения требуют работы?'));
 if(d===3)return warm+task(1,10,'Подготовка к разговору',p('Подготовь пять опорных выражений из словаря и три вопроса собеседнику. Не пиши полный сценарий.')+vocab(w)+response('prep'))+task(2,15,'Монолог',textBlock(review?.speaking ?? u.s)+p(`Говори ${talk} минуты без чтения. Запиши голос штатным диктофоном устройства при возможности. Затем повтори, добавляя примеры и связки.`)+response('monologue','Опорные мысли и ошибки'))+task(3,15,'Диалог и обратная связь',p('Проведи разговор с человеком или голосовым режимом ChatGPT по теме: '+esc(topic)+'. Попроси задавать уточняющие вопросы и исправить важные ошибки после ответа. Без собеседника: озвучь обе роли и отметь это в журнале.')+`<details><summary>Промпт для собеседника</summary>${textBlock(`Act as my English tutor at ${resourceLevel(w).toUpperCase()} level. Topic: ${topic}. Ask one question at a time in English, wait for my answer, then give a natural correction and a follow-up question. At the end, identify three recurring mistakes.`)}</details>`+response('dialogue','Реальный диалог / симуляция, замечания, исправления'))+task(4,10,'Повторная попытка',p('Сформулируй ответ ещё раз с учётом обратной связи. Оцени, насколько понятно и самостоятельно ты говоришь. Запиши три фразы, которые пригодятся в следующем разговоре.')+response('retry'));
@@ -499,7 +612,7 @@ function renderTraining(){renderCalendar();renderWorkout();renderCheck();paintCl
 function stopAudio(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
 function speak(text){if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){notify('Озвучка недоступна в этом браузере. Используй расшифровку или внешний ресурс.');return;}stopAudio();const voices=speechSynthesis.getVoices(),voice=voices.find(v=>v.lang.toLowerCase()==='en-gb'&&v.localService)||voices.find(v=>v.lang.startsWith('en')&&v.localService);const u=new SpeechSynthesisUtterance(text);u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;u.rate=Number(state.rate);u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))notify('Не удалось озвучить. Проверь голосовые настройки устройства.');};speechSynthesis.speak(u);}
 function renderTabs(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===state.tab)));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==state.tab);}
-function switchTab(tab){stopAudio();state.tab=tab;renderTabs();if(tab==='training')renderTraining();if(tab==='progress')renderProgress();if(tab==='words')renderWords();if(tab==='settings')renderSettings();save();window.scrollTo({top:0,behavior:'auto'});}
+function switchTab(tab){stopAudio();state.tab=tab;renderTabs();if(tab==='training')renderTraining();if(tab==='progress')renderProgress();if(tab==='words')renderWords();if(tab==='glossary')renderGlossary();if(tab==='settings')renderSettings();save();window.scrollTo({top:0,behavior:'auto'});}
 function selectSession(w,d) {
   if (key(w,d) !== key()) pauseClock(session().clock);
   state.week=w;
@@ -580,6 +693,7 @@ function checkQuiz(panel) {
 $('taskList').onclick = (event) => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.hasAttribute('data-open-glossary')) switchTab('glossary');
   if (button.hasAttribute('data-quiz')) checkQuiz(button.closest('[data-quiz-panel]'));
   if (button.hasAttribute('data-add-words') || button.hasAttribute('data-save-word')) saveWeekVocabulary(button);
   if (button.dataset.audio !== undefined) speak(lessonAudio(state.week)[Number(button.dataset.audio)]);
@@ -1088,7 +1202,7 @@ function csvCell(x){let v=String(x??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return
 $('resetAll').onclick=()=>{if(confirm('Удалить весь журнал? Это нельзя отменить без резервной копии.')){state=defaults();clearImport();flashIndex=-1;revealed=false;stopAudio();resetPracticeForm();timeWindowEnd='';save();renderAll();notify('Дневник очищен');}};
 $('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('tutorPrompt').textContent);notify('Промпт скопирован');}catch(e){notify('Выдели текст промпта и скопируй вручную.');}};
 $('resources').innerHTML=['reading','listening','speaking','writing'].map(k=>`<p>${k[0].toUpperCase()+k.slice(1)}: ${[1,20,50].map(w=>link(k,w)).join(' · ')}</p>`).join('')+`<p><a href="https://learnenglish.britishcouncil.org/free-resources/grammar" target="_blank" rel="noopener">Grammar</a> · <a href="https://learnenglish.britishcouncil.org/free-resources/vocabulary" target="_blank" rel="noopener">Vocabulary</a></p>`;
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));function renderAll(){applyTheme(state.theme);renderTabs();renderTraining();renderProgress();renderWords();renderSettings();renderHero();}renderAll();save();
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));function renderAll(){applyTheme(state.theme);renderTabs();renderTraining();renderProgress();renderWords();if(state.tab==='glossary')renderGlossary();renderSettings();renderHero();}renderAll();save();
 
 </script><script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

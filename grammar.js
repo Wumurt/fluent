@@ -1205,3 +1205,157 @@ const grammarCards = {
     ['Роль придаточного', 'Уточнение или дополнительный комментарий', 'defining → без запятых | non-defining → с запятыми', 'The report, *which was published yesterday*, raises concerns.'],
   ],
 };
+
+const glossaryTopics = {
+  'Present Simple / Continuous': ['tenses', 'Настоящее простое и длительное время', [
+    'простое настоящее привычки present simple',
+    'длительное продолженное настоящее причастие настоящего времени present participle progressive',
+    'вопросы отрицание question negative do does',
+    'gerund герундий',
+  ]],
+  'Questions / word order': ['sentences', 'Вопросы и порядок слов', [
+    'вопрос с быть общий yes no', 'специальный вопрос wh question auxiliary', 'subject question вопрос к подлежащему',
+  ]],
+  'Past Simple': ['tenses', 'Прошедшее простое время', [
+    'past tense завершённое утверждение правильные неправильные глаголы', 'negative question вопрос отрицание', 'прошедшее быть was were',
+  ]],
+  'Going to / will / Present Continuous': ['tenses', 'Будущее: намерения, решения и договорённости', [
+    'будущие намерения план предсказание', 'решение обещание прогноз future simple', 'продолженное длительное arranged future договоренности встреча',
+  ]],
+  'Countable / uncountable; quantifiers': ['nouns', 'Исчисляемые и неисчисляемые существительные', [
+    'countable noun квантификаторы исчисляемое a few few', 'uncountable noun неисчисляемое little a little', 'неопределённое количество quantifier any some a lot of',
+  ]],
+  'There is/are; prepositions; articles': ['nouns', 'Наличие, предлоги места и артикли', [
+    'есть существует существование existential', 'prepositions of place предлог места рядом между', 'артикли артикль неопределённый определённый definite indefinite article',
+  ]],
+  'Comparatives / superlatives': ['nouns', 'Степени сравнения прилагательных', [
+    'сравнительная степень comparative adjectives', 'превосходная высшая степень superlative adjectives', 'сравнение равенство irregular исключения',
+  ]],
+  'Should / must / have to': ['modals', 'Совет, обязанность и запрет', [
+    'совет рекомендация advice', 'обязанность необходимость obligation', 'запрещение запрет prohibition необязательно',
+  ]],
+  'Present Perfect vs Past Simple': ['tenses', 'Настоящее совершённое и прошедшее простое время', [
+    'перфект настоящее результат опыт', 'законченное прошлое прошедшее', 'опыт ever когда специфическая дата',
+  ]],
+  'Gerund / infinitive': ['forms', 'Герундий и инфинитив', [
+    'gerund герундий форма ing после глагола', 'infinitive начальная форма инфинитив', 'preposition предлог герундий после предлога',
+  ]],
+  'Relative clauses: who / which / that / where': ['sentences', 'Определительные придаточные', [
+    'относительное местоимение relative pronouns люди предметы', 'место where где', 'пропуск omit object relative pronoun',
+  ]],
+  'Past Continuous / Past Simple': ['tenses', 'Прошедшее длительное и простое время', [
+    'прошедшее продолженное процесс past progressive', 'простое прошедшее прерывание событие', 'фон while when последовательность',
+  ]],
+  'Zero / First Conditional': ['conditionals', 'Условные предложения нулевого и первого типов', [
+    'нулевое условное предложение zero conditional', 'первое условное предложение first conditional', 'unless если не отрицательное условие',
+  ]],
+  'Present Perfect: for / since / yet / already': ['tenses', 'Настоящее совершённое время с for, since, yet и already', [
+    'длительность начало с какого времени как долго', 'уже результат', 'ещё ожидание вопрос отрицание',
+  ]],
+  'Polite requests / indirect questions': ['sentences', 'Вежливые просьбы и косвенные вопросы', [
+    'вежливая просьба request mind герундий gerund', 'косвенный специальный вопрос indirect wh', 'косвенный общий вопрос indirect yes no',
+  ]],
+  'Too / enough; so / such': ['nouns', 'Чрезмерность, достаточность и усиление', [
+    'слишком достаточно', 'настолько такой следствие усиление degree', 'такой такая такие результат существительное',
+  ]],
+  'Used to / would / be used to': ['forms', 'Привычки в прошлом и привыкание', [
+    'прежние привычки состояние past habits', 'повторяющиеся действия habitual would', 'привыкнуть быть привыкшим привычка gerund герундий',
+  ]],
+  'Passive voice: present / past': ['forms', 'Пассивный залог в настоящем и прошедшем', [
+    'простой страдательный залог present passive причастие прошедшего времени past participle',
+    'прошедший страдательный залог past passive причастие прошедшего времени past participle',
+    'исполнитель агент agent вопрос passive question',
+  ]],
+  'Reported speech: statements': ['sentences', 'Косвенная речь: утверждения', [
+    'сдвиг согласование времён sequence tenses backshift', 'сдвиг модальных глаголов модальные', 'передача речи сказал говорю говорение',
+  ]],
+  'Modals of deduction: present': ['modals', 'Модальные глаголы для выводов о настоящем', [
+    'уверенность вывод предположение deduction certainty', 'возможность вероятность possibility', 'невозможность исключение невозможный impossible cannot',
+  ]],
+  'Second Conditional': ['conditionals', 'Условные предложения второго типа', [
+    'второе условное предложение нереальное гипотеза', 'гипотетический результат', 'на твоём месте совет advice',
+  ]],
+  'Future forms: predictions / plans': ['tenses', 'Будущее: прогнозы, планы и процесс', [
+    'будущее простое prediction обещание', 'намерение план прогноз признаки evidence', 'будущее длительное продолженное future progressive',
+  ]],
+  'Articles and generalisation': ['nouns', 'Артикли и обобщение', [
+    'неопределённый артикль indefinite article профессия', 'определённый артикль definite article', 'нулевой артикль zero article отсутствие артикля',
+  ]],
+  'Linkers: because / although / despite / however': ['style', 'Связки причины и противопоставления', [
+    'потому что из за причина reason', 'хотя несмотря на уступка concession', 'однако контраст contrast',
+  ]],
+  'Present Perfect Continuous vs Simple': ['tenses', 'Настоящее совершённое длительное и простое время', [
+    'перфект результат количество', 'перфект длительность продолженное progressive', 'состояние стативные глаголы stative verbs',
+  ]],
+  'Modals: obligation, permission, prohibition': ['modals', 'Обязанность, разрешение и запрет', [
+    'необходимость obligation', 'разрешение permission можно', 'запрет необязательно prohibition need',
+  ]],
+  'Past Perfect / narrative tenses': ['tenses', 'Предпрошедшее время и порядок событий в рассказе', [
+    'предпрошедшее прошедшее совершённое перфект', 'прошедшее длительное продолженное фон', 'прошедшее простое цепочка рассказ',
+  ]],
+  'Causative: have/get something done': ['forms', 'Каузативная конструкция have и get', [
+    'попросить чтобы сделали каузатив causative пассив', 'организовать действие время', 'исполнитель агент actor person',
+  ]],
+  'Concession and contrast': ['style', 'Уступка и сопоставление', [
+    'даже хотя уступка concession', 'тогда как сопоставление сравнение', 'тем не менее contrast',
+  ]],
+  'Reported questions / reporting verbs': ['sentences', 'Косвенные вопросы и глаголы речи', [
+    'косвенный вопрос непрямая речь indirect question', 'предлагать предложение герундий gerund', 'предупреждать советовать обещать инфинитив infinitive',
+  ]],
+  'Future Perfect / Future Continuous': ['tenses', 'Будущее совершённое и длительное время', [
+    'будущее завершённое перфект future perfect', 'длительное продолженное future progressive', 'к тому времени deadline придаточное времени',
+  ]],
+  'Third Conditional': ['conditionals', 'Условные предложения третьего типа', [
+    'третье условное предложение нереальное прошлое', 'гипотетический результат сожаление', 'нереальное прошлое вопрос',
+  ]],
+  'Past modals: deduction and criticism': ['modals', 'Модальные глаголы для выводов и оценки прошлого', [
+    'вывод догадка вероятность невозможность deduction', 'отрицательное предположение', 'сожаление критика regret should have',
+  ]],
+  'Passive: complex forms': ['forms', 'Сложные формы пассивного залога', [
+    'страдательный залог с модальным глаголом', 'пассив перфект результат been', 'пассив длительная форма процесс being',
+  ]],
+  'Relative clauses: defining / non-defining': ['sentences', 'Уточняющие и добавочные придаточные', [
+    'определительное уточняющее без запятых defining', 'неопределительное добавочное запятые non defining', 'which комментарий к предложению',
+  ]],
+  'Gerund / infinitive with meaning change': ['forms', 'Как герундий и инфинитив меняют значение', [
+    'перестать остановиться', 'помнить вспомнить не забыть', 'попробовать попытаться сожалеть',
+  ]],
+  'Quantifiers: fewer / less / amount / number': ['nouns', 'Количество и объём', [
+    'меньше исчисляемые неисчисляемые quantifiers', 'число согласование единственное множественное agreement', 'объём количество неисчисляемое',
+  ]],
+  'Mixed Conditionals': ['conditionals', 'Смешанные условные предложения', [
+    'прошлое настоящее mixed conditional условное предложение', 'настоящее прошлое mixed conditional условное предложение',
+  ]],
+  'Participle clauses': ['forms', 'Причастия и причастные обороты', [
+    'present participle причастие настоящего времени причастный оборот актив',
+    'past participle причастие прошедшего времени причастный оборот пассив',
+    'perfect participle перфектное причастие причастный оборот законченное действие',
+  ]],
+  'Hedging and polite disagreement': ['style', 'Смягчение высказываний и вежливое несогласие', [
+    'неуверенность возможность осторожное предположение', 'кажется тенденция впечатление', 'возражение вежливое согласие и несогласие',
+  ]],
+  'Emphasis: cleft sentences': ['sentences', 'Смысловое выделение в предложении', [
+    'разделённое расщеплённое предложение эмфаза emphasis', 'разделённое расщеплённое предложение ударение акцент',
+  ]],
+  'Noun clauses / whether / that': ['sentences', 'Придаточные в роли существительного', [
+    'изъяснительное придаточное содержание утверждение', 'косвенный вопрос whether if да нет', 'подлежащее дополнение что что именно',
+  ]],
+  'Formal register / nominalisation': ['style', 'Формальный стиль и номинализация', [
+    'отглагольное существительное nominalization noun formation', 'официальное деловое письмо formal writing',
+  ]],
+  'Adverb placement / degree': ['sentences', 'Порядок и употребление наречий', [
+    'наречие частоты position of frequency adverbs', 'наречие степени degree adverb', 'наречие образа действия manner adverb',
+  ]],
+  'Advanced conditional alternatives': ['conditionals', 'Другие способы выразить условие', [
+    'при условии условное предложение', 'на случай подстраховка precaution условное предложение', 'если не условное предложение',
+  ]],
+  'Reference and cohesive devices': ['style', 'Связность и отсылки в тексте', [
+    'указательные местоимения demonstratives', 'заместитель подстановка substitution', 'первый второй последний из двух',
+  ]],
+  'Comparison and trend language': ['style', 'Описание изменений и сравнение показателей', [
+    'начальное конечное значение рост снижение', 'величина изменения процентные пункты разница', 'кратность сравнения во сколько раз',
+  ]],
+  'Revision: complex sentences and editing': ['sentences', 'Проверка сложных предложений', [
+    'подлежащее сказуемое согласование subject verb agreement', 'связки тип придаточного linkers', 'запятые уточняющее придаточное',
+  ]],
+};
