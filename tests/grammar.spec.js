@@ -5,7 +5,8 @@ test("the full course has theory, unique exercises and answer keys", async ({ pa
   const problems = await page.evaluate(() => {
     const errors = [];
     const names = units.map(({g}) => g);
-    if (new Set(names).size !== 48 || Object.keys(grammarLessons).length !== 48) {
+    if (new Set(names).size !== 48 || Object.keys(grammarLessons).length !== 48 ||
+        Object.keys(grammarCards).length !== 48) {
       errors.push("Expected 48 matching grammar topics");
     }
 
@@ -21,6 +22,11 @@ test("the full course has theory, unique exercises and answer keys", async ({ pa
       }
       const prompts = theory.practice.map(([prompt]) => prompt.trim().toLowerCase());
       if (new Set(prompts).size !== prompts.length) errors.push(g + ": duplicate prompts");
+      const cards = grammarCards[g];
+      if (!cards || cards.length < 2 || cards.some(([title, use, formula, example]) =>
+        !title || !use || !formula || example.split("*").length < 3 || example.split("*").length % 2 !== 1)) {
+        errors.push(g + ": incomplete visual rules");
+      }
       for (const [prompt, answers] of theory.practice) {
         const keys = [answers].flat();
         if (prompt.split("___").length !== 2 || !keys.length ||
@@ -60,9 +66,14 @@ test("the grammar material is available when index.html is opened directly", asy
 test("optional practice checks only attempted answers and preserves the main quiz score", async ({ page }) => {
   await page.goto("./");
   const theory = page.locator(".grammar-topic");
-  await expect(theory.getByRole("heading")).toHaveText("Present Simple / Continuous");
+  await expect(theory.getByRole("heading", {level: 4})).toHaveText("Present Simple / Continuous");
+  await expect(theory.locator(".grammar-rule")).toHaveCount(3);
+  await expect(theory.locator("mark").filter({hasText: "is working"})).toBeVisible();
+  await expect(theory.getByLabel("Схема").first()).toContainText("he/she/it + V-s");
+  await expect(theory.getByText("Как построить")).toBeHidden();
+  await theory.getByText("Подробнее о правиле").click();
   await expect(theory.getByText("Как построить")).toBeVisible();
-  await expect(theory.getByText("Does he usually drive?", {exact: false})).toBeVisible();
+  await expect(theory.locator(".grammar-examples").getByText("Does he usually drive?", {exact: false})).toBeVisible();
 
   const main = page.locator("[data-quiz-panel='main']");
   await main.locator("[data-response='q0']").fill("walks");
@@ -99,6 +110,10 @@ test("the review week covers all four topics with 16 optional questions", async 
   await page.goto("./");
   await page.locator("[data-week='5']").click();
   await expect(page.locator(".grammar-topic")).toHaveCount(4);
+  await expect(page.locator(".grammar-review[open]")).toHaveCount(1);
+  const pastTopic = page.locator(".grammar-review").filter({has: page.getByRole("heading", {name: "Past Simple", exact: true})});
+  await pastTopic.locator("summary").first().click();
+  await expect(pastTopic.locator(".grammar-rule").first()).toBeVisible();
   const extra = page.locator(".grammar-practice");
   await extra.getByText("Дополнительная практика · 16 заданий").click();
   await expect(extra.locator(".quiz-group")).toHaveCount(4);

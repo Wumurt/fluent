@@ -168,12 +168,13 @@ test("a downloaded backup restores external practice and measured time as a paus
   const buffer = Buffer.concat(chunks);
 
   await page.clock.fastForward(60 * 1000);
-  page.once("dialog", (dialog) => dialog.accept());
   await page.locator("#importFile").setInputFiles({
     name: download.suggestedFilename(),
     mimeType: "application/json",
     buffer,
   });
+  await expect(page.locator("#importPreview")).toBeVisible();
+  await page.getByRole("button", {name: "Заменить журнал"}).click();
   await expect(page.locator("#toast")).toContainText("Резервная копия восстановлена");
   await openTab(page, "Занятие");
   await expect(page.locator("#timerDisplay")).toHaveText("04:00");

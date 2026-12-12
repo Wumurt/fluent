@@ -2,7 +2,7 @@ const grammarLessons = {
   'Present Simple / Continuous': {
     use: 'Present Simple описывает привычку, факт или состояние. Present Continuous описывает действие, которое идёт сейчас, или временную ситуацию вокруг момента речи.',
     form: 'Simple: I/you/we/they + глагол, he/she/it + глагол с -s. В вопросе и отрицании ставь do/does, а глагол оставляй без -s. Continuous: am/is/are + -ing. В вопросе перенеси am/is/are перед подлежащим, в отрицании добавь not.',
-    note: 'Usually и every day часто указывают на привычку, now и this week — на процесс или временную ситуацию. Глаголы состояния know, want, need и believe обычно употребляются в Simple.',
+    note: 'Usually и every day часто указывают на привычку. Now и this week указывают на процесс или временную ситуацию. Глаголы состояния know, want, need и believe обычно употребляются в Simple.',
     examples: ['Mila works at a bank, but this week she is working from home.', 'Does he usually drive? No, and he is not driving today.', 'I know the answer.'],
     practice: [
       ['Nina ___ (cycle) to work every morning.', 'cycles'],
@@ -62,8 +62,8 @@ const grammarLessons = {
   'Going to / will / Present Continuous': {
     use: 'Going to передаёт намерение, которое уже возникло, или прогноз по видимым признакам. Will подходит для решения в момент речи, обещания и прогноза-мнения. Present Continuous подходит для конкретной договорённости о будущем.',
     form: 'am/is/are + going to + начальная форма. Will + начальная форма; отрицание won’t. Для договорённости: am/is/are + -ing с указанием будущего времени.',
-    note: 'Формы частично пересекаются. I’m going to see Jo подчёркивает намерение; I’m seeing Jo at four — уже согласованное время. После will нет to.',
-    examples: ['I’m going to learn to swim this summer.', 'I forgot my wallet. — I’ll lend you some money.', 'We’re meeting our teacher at four. She confirmed the time.'],
+    note: 'Формы частично пересекаются. I’m going to see Jo подчёркивает намерение. I’m seeing Jo at four указывает на уже согласованное время. После will нет to.',
+    examples: ['I’m going to learn to swim this summer.', '“I forgot my wallet.” “I’ll lend you some money.”', 'We’re meeting our teacher at four. She confirmed the time.'],
     practice: [
       ['Look at that glass on the edge! It ___ (fall; going to).', 'is going to fall'],
       ['The doorbell is ringing. I ___ (get) it! (decision now; will)', 'will get'],
@@ -81,8 +81,8 @@ const grammarLessons = {
   },
   'Countable / uncountable; quantifiers': {
     use: 'Исчисляемые существительные обозначают отдельные единицы: an apple, two apples. Неисчисляемые обычно обозначают массу или понятие: water, information, advice.',
-    form: 'Many, a few и few ставятся с множественным числом; much, a little и little — с неисчисляемыми. A lot of подходит к обоим. Some часто используется в утверждениях и просьбах, any — в нейтральных вопросах и отрицаниях.',
-    note: 'A few и a little означают «немного есть», few и little — «почти нет». Для отдельной порции скажи a piece of advice или a glass of water.',
+    form: 'Ставь many, a few и few с множественным числом, а much, a little и little с неисчисляемыми. A lot of подходит к обоим типам. Some часто используется в утверждениях и просьбах, а any в нейтральных вопросах и отрицаниях.',
+    note: 'A few и a little означают «немного есть», а few и little означают «почти нет». Для отдельной порции скажи a piece of advice или a glass of water.',
     examples: ['There are a few apples and a little cheese.', 'How much water do we need? How many bottles?', 'Could I have some bread? I don’t have any at home.'],
     practice: [
       ['How ___ eggs do we need?', 'many'],
@@ -101,8 +101,8 @@ const grammarLessons = {
   },
   'There is/are; prepositions; articles': {
     use: 'There is/are вводит новый предмет или сообщает, что он где-то находится. Предлоги места объясняют его положение. Артикль показывает, любой ли это предмет данного типа или уже известный.',
-    form: 'There is + единственное число или неисчисляемое, there are + множественное. Вопросы: Is there…?, Are there…? Отрицания: isn’t/aren’t. A/an — один неконкретный исчисляемый предмет, the — предмет, который можно определить по контексту.',
-    note: 'A/an зависит от звука: a university, an hour. In — внутри, on — на поверхности, next to — рядом, between — между указанными ориентирами, opposite — напротив.',
+    form: 'There is + единственное число или неисчисляемое, there are + множественное. Вопросы: Is there…?, Are there…? Отрицания: isn’t/aren’t. A/an вводит один неконкретный исчисляемый предмет. The показывает, что предмет можно определить по контексту.',
+    note: 'A/an зависит от звука: a university, an hour. Для положения внутри используй in, на поверхности on, рядом next to, между ориентирами between, напротив opposite.',
     examples: ['There is a lamp on the desk. The lamp is next to the window.', 'Are there any shops opposite the station?', 'There isn’t any milk in the fridge.'],
     practice: [
       ['There ___ a book on the floor.', 'is'],
@@ -142,7 +142,7 @@ const grammarLessons = {
   'Should / must / have to': {
     use: 'Should даёт совет. Must передаёт сильное требование говорящего или формальное правило. Have to подчёркивает необходимость из-за правил или обстоятельств.',
     form: 'Should/must + начальная форма без to. Have/has to + начальная форма; в вопросе и отрицании употребляй do/does. Для обязанности в прошлом употребляй had to.',
-    note: 'Mustn’t означает «нельзя». Don’t have to означает «можно не делать». Shouldn’t — совет не делать, а не строгий запрет.',
+    note: 'Mustn’t означает «нельзя». Don’t have to означает «можно не делать». Shouldn’t выражает совет воздержаться от действия.',
     examples: ['You should take a break.', 'We have to show our tickets. You mustn’t open that door.', 'You don’t have to bring a towel. We provide one.'],
     practice: [
       ['You look tired. You ___ get more sleep. (advice)', 'should'],
@@ -180,7 +180,7 @@ const grammarLessons = {
     ],
   },
   'Gerund / infinitive': {
-    use: 'После некоторых глаголов второе действие выражается формой -ing, после других — инфинитивом с to. Выбор зависит от первого глагола.',
+    use: 'Для второго действия одни глаголы требуют форму -ing, а другие инфинитив с to. Выбор зависит от первого глагола.',
     form: 'Enjoy, avoid, finish, keep, mind + -ing. Want, decide, hope, need, plan, agree + to + начальная форма. После предлога употребляй -ing: good at drawing, interested in learning.',
     note: 'Запоминай первый глагол вместе с моделью: enjoy doing, decide to do. В модели ask/tell + человек + to do сначала укажи, кого просят или кому говорят.',
     examples: ['I enjoy reading, but I avoid reading on the bus.', 'We decided to stay. We hope to leave tomorrow.', 'She’s interested in learning to cook.'],
@@ -201,7 +201,7 @@ const grammarLessons = {
   },
   'Relative clauses: who / which / that / where': {
     use: 'Определительное придаточное уточняет, о каком человеке, предмете или месте речь. В этой теме придаточное необходимо для смысла, поэтому запятые не ставятся.',
-    form: 'Who относится к людям, which — к предметам. That может заменить who или which в таком придаточном. Where означает «где» и подходит после места, когда внутри придаточного уже есть подлежащее.',
+    form: 'Who относится к людям, а which к предметам. That может заменить who или which в таком придаточном. Where означает «где» и подходит после места, когда внутри придаточного уже есть подлежащее.',
     note: 'Связующее слово можно опустить, когда оно дополнение: the book (that) I bought. Если это подлежащее, его нужно поставить: the book that won. У места сравни the hotel where we stayed и the hotel that opened.',
     examples: ['A neighbour who works nights sleeps during the day.', 'This is the bag (that) I bought yesterday.', 'This is the café where we met.'],
     practice: [
@@ -222,7 +222,7 @@ const grammarLessons = {
   'Past Continuous / Past Simple': {
     use: 'Past Continuous показывает процесс в определённый момент прошлого или фон. Past Simple сообщает о завершённом событии, которое продвигает рассказ или прерывает процесс.',
     form: 'Past Continuous: was/were + -ing. Вопрос начинается с was/were, отрицание содержит wasn’t/weren’t. Past Simple: вторая форма в утверждении, did/didn’t + начальная форма в вопросе и отрицании.',
-    note: 'When часто вводит короткое событие, while — длительный фон. Смотри на смысл, а не только на союз: два одновременных процесса тоже можно выразить Continuous.',
+    note: 'When часто вводит короткое событие. While часто вводит длительный фон. Два одновременных процесса тоже можно выразить Continuous.',
     examples: ['I was cooking when the phone rang.', 'While Tom was driving, I was reading the map.', 'Were you sleeping when the alarm went off?'],
     practice: [
       ['I ___ (read) when the lights went out.', 'was reading'],
@@ -260,8 +260,8 @@ const grammarLessons = {
     ],
   },
   'Present Perfect: for / since / yet / already': {
-    use: 'For отвечает «как долго?», since — «с какого момента?». Already подчёркивает, что действие уже произошло, yet — что результата ждут или он ещё не наступил.',
-    form: 'Have/has + третья форма. С for назови длительность, с since — дату, время или событие начала. Already часто стоит между have/has и третьей формой. Yet обычно идёт в конце вопроса или отрицания.',
+    use: 'For отвечает на вопрос «как долго?», а since на вопрос «с какого момента?». Already подчёркивает, что действие уже произошло. Yet указывает на результат, которого ждут или который ещё не наступил.',
+    form: 'Have/has + третья форма. С for назови длительность. С since назови дату, время или событие начала. Already часто стоит между have/has и третьей формой. Yet обычно идёт в конце вопроса или отрицания.',
     note: 'For само по себе не требует Present Perfect: I lived there for two years означает законченный период. I’ve lived here for two years означает, что я всё ещё здесь живу.',
     examples: ['I’ve known Leo for ten years. We’ve been friends since 2016.', 'Have you sent it yet? Yes, I’ve already sent it.', 'We’ve lived here since we got married.'],
     practice: [
@@ -300,7 +300,7 @@ const grammarLessons = {
     ],
   },
   'Too / enough; so / such': {
-    use: 'Too выражает превышение допустимого, enough — достаточность. So и such усиливают признак и могут вводить результат через that.',
+    use: 'Too выражает превышение допустимого, а enough показывает, что чего-то достаточно. So и such усиливают признак и могут вводить результат через that.',
     form: 'Too + прилагательное или наречие; too many + исчисляемое множественное, too much + неисчисляемое. Прилагательное + enough, но enough + существительное. So + прилагательное/наречие; such + (a/an) + прилагательное + существительное.',
     note: 'В such a good idea артикль идёт после such. Во множественном числе и с неисчисляемым a/an нет. Для результата можно сказать too heavy to lift или warm enough to swim.',
     examples: ['It’s too cold to eat outside. We don’t have enough blankets.', 'The tea is cool enough to drink.', 'It was such a hot day that we stayed in the shade.'],
@@ -321,8 +321,8 @@ const grammarLessons = {
   },
   'Used to / would / be used to': {
     use: 'Used to показывает привычку или состояние в прошлом, которое обычно изменилось. Would описывает повторяющиеся прошлые действия после того, как время уже ясно. Be used to означает «быть привыкшим».',
-    form: 'Used to/would + начальная форма. В вопросе: Did you use to…?; в отрицании: didn’t use to. Be/get used to + существительное или -ing; be описывает состояние, get — процесс привыкания.',
-    note: 'Would обычно не подходит для прошлого состояния: I used to be shy. В be used to слово to — предлог, поэтому I’m used to getting up early, а не to get up.',
+    form: 'Used to/would + начальная форма. Вопрос строится по схеме Did you use to…?, отрицание использует didn’t use to. После be/get used to ставь существительное или форму -ing. Be описывает состояние, а get процесс привыкания.',
+    note: 'Would обычно не подходит для прошлого состояния: I used to be shy. В be used to слово to служит предлогом, поэтому после него ставится форма -ing: I’m used to getting up early.',
     examples: ['I used to live in a small village.', 'In summer we would walk down to the river every morning.', 'I’m getting used to working at night.'],
     practice: [
       ['I ___ (use) to be afraid of dogs. (affirmative past habit)', 'used'],
@@ -401,7 +401,7 @@ const grammarLessons = {
   },
   'Second Conditional': {
     use: 'Second Conditional описывает нереальную, маловероятную или воображаемую ситуацию в настоящем или будущем и её возможный результат.',
-    form: 'If + Past Simple, would + начальная форма. Вместо would возможны could или might, если нужен оттенок способности или вероятности. С be вариант were подходит ко всем лицам; If I were you — устойчивая формула совета.',
+    form: 'If + Past Simple, would + начальная форма. Вместо would возможны could или might, если нужен оттенок способности или вероятности. С be вариант were подходит ко всем лицам; Формула If I were you помогает дать совет.',
     note: 'Прошедшая форма здесь показывает дистанцию от реальности, а не прошедшее время. Сравни If I have time, I’ll help (возможно) и If I had time, I’d help (сейчас его нет или это маловероятно).',
     examples: ['If we lived closer, we would see each other more often.', 'What would you do if you lost your phone?', 'If I were you, I would ask for help.'],
     practice: [
@@ -500,7 +500,7 @@ const grammarLessons = {
     ],
   },
   'Modals: obligation, permission, prohibition': {
-    use: 'Must и have to передают обязанность; can и may — разрешение, причём may часто формальнее. Mustn’t означает запрет, needn’t или don’t have to — отсутствие необходимости.',
+    use: 'Must и have to передают обязанность. Can и may передают разрешение, причём may часто звучит формальнее. Mustn’t означает запрет, а needn’t и don’t have to показывают, что обязанности нет.',
     form: 'Can/may/must/needn’t + начальная форма без to. Have/has to строится по правилам обычного глагола: Does he have to…? Для прошлой или будущей обязанности используй had to или will have to.',
     note: 'You needn’t enter означает, что вход необязателен. You mustn’t enter означает, что вход запрещён. Можно сказать you don’t need to с тем же общим смыслом, что и you needn’t.',
     examples: ['May I take a photo here?', 'Employees have to wear a badge.', 'You mustn’t open this gate. You needn’t bring a key.'],
@@ -561,8 +561,8 @@ const grammarLessons = {
   },
   'Concession and contrast': {
     use: 'Even though признаёт реальный факт вопреки результату. Whereas сопоставляет два факта. Nevertheless показывает, что вторая мысль верна несмотря на первую.',
-    form: 'Even though/whereas + подлежащее и глагол. Nevertheless — наречие-связка; типичная позиция после точки или точки с запятой с запятой после него. Despite/in spite of перед существительным или -ing дают уступку без полного придаточного.',
-    note: 'Even though означает «хотя» о факте, even if — «даже если» об условии. Whereas удобно для параллельного сравнения, например сроков, цен или взглядов.',
+    form: 'Even though/whereas + подлежащее и глагол. Nevertheless связывает самостоятельные предложения. Обычно перед ним ставится точка или точка с запятой, а после него запятая. Despite/in spite of перед существительным или -ing дают уступку без полного придаточного.',
+    note: 'Even though означает «хотя» и вводит факт. Even if означает «даже если» и вводит условие. Whereas удобно для параллельного сравнения, например сроков, цен или взглядов.',
     examples: ['Even though the route was long, we enjoyed it.', 'The first method is cheap, whereas the second is faster.', 'The deadline was tight. Nevertheless, they finished on time.'],
     practice: [
       ['___ it was snowing, we carried on. (real concession; use even)', 'even though'],
@@ -580,7 +580,7 @@ const grammarLessons = {
     ],
   },
   'Reported questions / reporting verbs': {
-    use: 'Косвенный вопрос передаёт, что кто-то спросил. Отдельные reporting verbs уточняют речевое действие: suggest — предложение, warn — предупреждение, advise — совет, promise — обещание.',
+    use: 'Косвенный вопрос передаёт, что кто-то спросил. Глагол suggest передаёт предложение, warn предупреждение, advise совет, а promise обещание.',
     form: 'Ask + (лицо) + if/whether для yes/no, wh-word для специального вопроса. Внутри прямой порядок без do/does/did. Suggest + -ing или that + предложение; warn/advise + лицо + (not) to; promise + to.',
     note: 'Если сдвигаешь время после asked, применяй те же принципы, что в косвенном утверждении. После suggest обычно не используют конструкцию suggest me to do.',
     examples: ['“Where do you live?” → She asked me where I lived.', 'He asked whether the lift was working.', 'Maya suggested checking again and warned us not to hurry.'],
@@ -602,7 +602,7 @@ const grammarLessons = {
   'Future Perfect / Future Continuous': {
     use: 'Future Perfect показывает, что действие уже завершится к моменту в будущем. Future Continuous показывает, чем кто-то будет занят в этот момент.',
     form: 'Perfect: will have + третья форма. Continuous: will be + -ing. В отрицании добавь not после will; в вопросе поставь will перед подлежащим.',
-    note: 'By Friday означает «не позднее пятницы», at noon — «в полдень». После by the time в придаточном о будущем обычно ставь Present Simple: by the time you arrive.',
+    note: 'By Friday означает «не позднее пятницы», а at noon означает «в полдень». После by the time в придаточном о будущем обычно ставь Present Simple: by the time you arrive.',
     examples: ['By noon we’ll have finished the work.', 'At noon we’ll be having lunch.', 'By the time you arrive, I’ll have left.'],
     practice: [
       ['By Friday the builders ___ (finish) the roof. (completed by then)', 'will have finished'],
@@ -622,7 +622,7 @@ const grammarLessons = {
   'Third Conditional': {
     use: 'Third Conditional воображает другое прошлое: условие не произошло, поэтому результат тоже был бы иным. Он подходит для сожаления и обсуждения причин.',
     form: 'If + had + третья форма, would have + третья форма. Для возможного результата можно использовать could have или might have. В отрицании: hadn’t или wouldn’t have.',
-    note: 'В обычном условии не ставь would have после if. В If I’d known, I’d have called первое ’d означает had, второе — would.',
+    note: 'В обычном условии не ставь would have после if. В If I’d known, I’d have called первое ’d означает had, а второе означает would.',
     examples: ['If I had known, I would have helped.', 'If we hadn’t stopped, we might have caught the train.', 'What would you have done if you had been there?'],
     practice: [
       ['If I ___ (know), I would have called.', 'had known'],
@@ -640,9 +640,9 @@ const grammarLessons = {
     ],
   },
   'Past modals: deduction and criticism': {
-    use: 'Must have выражает сильный вывод о прошлом, may/might/could have — возможность, can’t/couldn’t have — невозможность. Should have оценивает прошлое действие и часто выражает сожаление или критику.',
+    use: 'Must have выражает сильный вывод о прошлом. May, might и could перед have показывают возможность, а can’t и couldn’t указывают на невозможность. Should have оценивает прошлое действие и часто выражает сожаление или критику.',
     form: 'Модальный глагол + have + третья форма. Отрицание: can’t have, might not have, shouldn’t have. В конструкции should have done желательное действие не произошло или говорящий считает, что оно не произошло.',
-    note: 'She must have left — вывод, что она ушла; She had to leave — ей пришлось уйти. Could have done иногда значит «мог, но не сделал»; контекст отличает это от предположения.',
+    note: 'She must have left передаёт вывод, что она ушла. She had to leave говорит, что ей пришлось уйти. Could have done иногда означает «мог, но не сделал». Отличить это от предположения помогает контекст.',
     examples: ['The floor is wet. It must have rained.', 'He might have taken a different route.', 'I should have checked the address first.'],
     practice: [
       ['The alarm went off at midnight. Someone ___ have opened the door. (strong deduction)', 'must'],
@@ -662,7 +662,7 @@ const grammarLessons = {
   'Passive: complex forms': {
     use: 'Сложные формы пассива сохраняют значение времени, длительности или модальности, а подлежащим становится предмет действия.',
     form: 'Modal + be + третья форма. Perfect passive: have/has/had + been + третья форма. Continuous passive: am/is/are или was/were + being + третья форма. Вопрос начинается с первого вспомогательного глагола.',
-    note: 'Been принадлежит Perfect, being — Continuous. Сравни has been repaired (готово) и is being repaired (сейчас в работе). Третья форма основного глагола остаётся неизменной.',
+    note: 'Been используется в Perfect, а being в Continuous. Сравни has been repaired (готово) и is being repaired (сейчас в работе). Третья форма основного глагола остаётся неизменной.',
     examples: ['The samples must be stored in a cool place.', 'The samples have already been stored.', 'The machine is being tested now.'],
     practice: [
       ['The documents must ___ (sign) today.', 'be signed'],
@@ -700,8 +700,8 @@ const grammarLessons = {
     ],
   },
   'Gerund / infinitive with meaning change': {
-    use: 'Некоторые глаголы меняют значение в зависимости от формы после них. Stop doing — прекратить действие; stop to do — остановиться ради другого действия. Remember doing — помнить прошлое, remember to do — не забыть сделать.',
-    form: 'Try doing — испытать способ; try to do — попытаться сделать. Regret doing — сожалеть о прошлом действии; regret to say/inform — формально сообщить неприятное.',
+    use: 'Некоторые глаголы меняют значение в зависимости от формы после них. Stop doing означает «прекратить действие», а stop to do означает «остановиться ради другого действия». Remember doing описывает воспоминание, а remember to do означает «не забыть сделать».',
+    form: 'Try doing означает «испытать способ», а try to do означает «попытаться сделать». Regret doing передаёт сожаление о прошлом действии. Regret to say или regret to inform помогает формально сообщить неприятное.',
     note: 'Смотри на порядок событий: I remembered locking the door означает, что я вспомнил уже случившееся. I remembered to lock the door означает, что я вспомнил о необходимости и запер дверь.',
     examples: ['When I stopped running, I stopped to drink some water.', 'Try restarting it. I tried to restart it, but the button was broken.', 'Remember to save the file. I remember saving it yesterday.'],
     practice: [
@@ -720,7 +720,7 @@ const grammarLessons = {
     ],
   },
   'Quantifiers: fewer / less / amount / number': {
-    use: 'В сравнении fewer считает отдельные предметы, less измеряет массу, объём или степень. Number относится к исчисляемым, amount — к неисчисляемым.',
+    use: 'В сравнении fewer считает отдельные предметы, less измеряет массу, объём или степень. Number относится к исчисляемым, а amount к неисчисляемым.',
     form: 'Fewer + множественное, less + неисчисляемое. A number of + множественное + глагол во множественном числе. The number of + множественное + глагол в единственном. A great deal of + неисчисляемое.',
     note: 'В измерениях вроде less than ten minutes или less than €20 величина воспринимается целиком. В формальном тексте при подсчёте отдельных объектов выбирай fewer: fewer than ten applications.',
     examples: ['We made fewer mistakes and used less paper.', 'A number of applicants were late. The number of applicants was higher than expected.', 'The process took a great deal of time.'],
@@ -740,9 +740,9 @@ const grammarLessons = {
     ],
   },
   'Mixed Conditionals': {
-    use: 'Смешанное условие связывает разные моменты. Воображаемое прошлое может объяснять состояние сейчас, а нереальное нынешнее или постоянное состояние — прошлый результат.',
+    use: 'Смешанное условие связывает разные моменты. Воображаемое прошлое может объяснять состояние сейчас. Нереальное нынешнее или постоянное состояние может объяснять прошлый результат.',
     form: 'Прошлое → настоящее: if + had + третья форма, would + начальная форма. Настоящее состояние → прошлое: if + Past Simple/were, would have + третья форма.',
-    note: 'Отдельно определи время причины и результата. Now, still и today часто указывают на результат в настоящем, yesterday и last week — в прошлом.',
+    note: 'Отдельно определи время причины и результата. Now, still и today часто указывают на результат в настоящем. Yesterday и last week указывают на прошлое.',
     examples: ['If I had taken that job, I would live in Paris now.', 'If I were more patient, I wouldn’t have interrupted her yesterday.', 'If the lift hadn’t broken, we wouldn’t be late now.'],
     practice: [
       ['If I ___ (take) that job last year, I’d live abroad now.', 'had taken'],
@@ -760,8 +760,8 @@ const grammarLessons = {
     ],
   },
   'Participle clauses': {
-    use: 'Причастный оборот компактно выражает фон, причину или предшествующее действие. -ing обычно имеет активное значение, третья форма — пассивное.',
-    form: 'Working… передаёт одновременное активное действие, Built… — пассивное, Having + третья форма — завершённое активное действие до основного. Отрицание: Not knowing… . В начале предложения обычно поставь запятую после оборота.',
+    use: 'Причастный оборот компактно выражает фон, причину или предшествующее действие. Форма -ing обычно имеет активное значение, а третья форма пассивное.',
+    form: 'Working… передаёт одновременное активное действие. Built… описывает действие в пассиве. Having + третья форма показывает завершённое действие до основного. Отрицание: Not knowing… . В начале предложения обычно поставь запятую после оборота.',
     note: 'Подразумеваемое подлежащее оборота должно быть тем же, что и у главного предложения. Walking home, I saw a fox: шёл я, а не лиса.',
     examples: ['Walking home, I saw a fox.', 'Built in 1890, the house needs repairs.', 'Having finished the report, Maya sent it to her manager.'],
     practice: [
@@ -782,7 +782,7 @@ const grammarLessons = {
   'Hedging and polite disagreement': {
     use: 'Смягчение показывает степень уверенности, особенно когда данных мало. Вежливое несогласие признаёт мысль собеседника и называет конкретное возражение.',
     form: 'May/might/could + начальная форма, seem/tend + to + начальная форма, it seems that + предложение. Для несогласия: I see your point, but… или I agree that…, although… .',
-    note: 'Tend to описывает тенденцию, seem to — впечатление, might — возможность. Выбирай степень уверенности по имеющимся данным и формулируй, что именно вызывает сомнения.',
+    note: 'Tend to описывает тенденцию. Seem to передаёт впечатление, а might выражает возможность. Выбирай степень уверенности по имеющимся данным и формулируй, что именно вызывает сомнения.',
     examples: ['The change might reduce costs.', 'The figures seem to support this view.', 'I see your point, but I’m not sure the sample is large enough.'],
     practice: [
       ['It ___ be worth checking the figures again. (use might)', 'might'],
@@ -820,7 +820,7 @@ const grammarLessons = {
     ],
   },
   'Noun clauses / whether / that': {
-    use: 'Придаточное может целиком выполнять роль существительного: быть подлежащим, дополнением или частью сказуемого. That вводит утверждение, whether/if — вопрос да/нет, what — содержание или неизвестный предмет.',
+    use: 'Придаточное может целиком выполнять роль существительного: быть подлежащим, дополнением или частью сказуемого. That вводит утверждение. Whether или if вводит вопрос да/нет, а what указывает на содержание или неизвестный предмет.',
     form: 'That + прямой порядок: I think (that) it works. Whether/if + прямой порядок: I wonder whether it works. В what-clause тоже прямой порядок: What we need is time.',
     note: 'После многих глаголов that можно опустить. После предлога, перед to-инфинитивом и в начале предложения с придаточным-подлежащим выбирай whether, а не if.',
     examples: ['They claim that the system is safe.', 'We discussed whether to stay.', 'What she said surprised me.'],
@@ -860,7 +860,7 @@ const grammarLessons = {
     ],
   },
   'Adverb placement / degree': {
-    use: 'Наречия частоты отвечают «как часто?», степени — «насколько?», образа действия — «как?». Позиция зависит от того, какое слово или часть предложения они уточняют.',
+    use: 'Наречия частоты отвечают на вопрос «как часто?». Наречия степени отвечают на вопрос «насколько?», а наречия образа действия на вопрос «как?». Позиция зависит от того, какое слово или часть предложения они уточняют.',
     form: 'Частота обычно перед смысловым глаголом, после be и после первого вспомогательного: often goes, is often late, has often gone. Степень обычно перед прилагательным или наречием: quite easy. Образ действия часто стоит после глагола с дополнением: checked the figures carefully.',
     note: 'Very усиливает признак, too обычно показывает, что мера превышена. Позиция only меняет смысл: Only Mia called (только Миа), Mia only called (лишь позвонила).',
     examples: ['I rarely work late. Sam is usually home by six.', 'The results are substantially different.', 'She checked the details carefully.'],
@@ -901,7 +901,7 @@ const grammarLessons = {
   },
   'Reference and cohesive devices': {
     use: 'Слова-заместители и указательные конструкции помогают связать предложения без повторов. Читателю должно быть понятно, какое слово или мысль заменены.',
-    form: 'This/that + единственное число, these/those + множественное. This + существительное может суммировать предыдущую мысль: this change. One/ones заменяют исчисляемое существительное. The former — первый из двух, the latter — второй.',
+    form: 'This/that + единственное число, these/those + множественное. This + существительное может суммировать предыдущую мысль: this change. One/ones заменяют исчисляемое существительное. The former называет первый из двух элементов, а the latter второй.',
     note: 'Не используй one вместо неисчисляемого: some fresh bread, а не a fresh one. Если ссылка неясна, назови, о чём речь: this delay лучше, чем просто this.',
     examples: ['The fare rose sharply. This increase affected daily travellers.', 'I like the green mugs, but I’ll take the blue ones.', 'We discussed rail and road transport. The former is cheaper here.'],
     practice: [
@@ -922,7 +922,7 @@ const grammarLessons = {
   'Comparison and trend language': {
     use: 'Описание динамики различает исходное и конечное значения и размер изменения. Сравнение может показывать разницу или кратность.',
     form: 'Rise/fall/increase/decrease by + размер изменения, to + результат, from X to Y + диапазон. С существительным: a rise of 10%, an increase in sales. Кратность: twice as + обычная форма + as.',
-    note: 'Рост с 20% до 30% — на 10 процентных пунктов, или на 50% относительно исходного значения. Sales rose — выросли сами; the company raised prices — компания их повысила.',
+    note: 'Рост с 20% до 30% составляет 10 процентных пунктов, или 50% относительно исходного значения. Sales rose означает, что продажи выросли. The company raised prices означает, что компания повысила цены.',
     examples: ['Sales rose from 80 units to 100, an increase of 20 units.', 'The rate fell by five percentage points to 15%.', 'The second figure is twice as high as the first.'],
     practice: [
       ['Attendance rose ___ 200 to 260. (start value)', 'from'],
@@ -941,7 +941,7 @@ const grammarLessons = {
   },
   'Revision: complex sentences and editing': {
     use: 'При редактировании сначала проверь смысл и связь мыслей, затем формы. Определи время событий, роль придаточного и то, к какому слову оно относится.',
-    form: 'Проверь, согласован ли глагол с главным словом подлежащего; есть ли определитель у исчисляемого в единственном числе; совпадает ли тип связки с тем, что идёт дальше. Уточняющее придаточное без запятых, добавочное — с запятыми.',
+    form: 'Проверь согласование глагола с главным словом подлежащего и наличие определителя у исчисляемого в единственном числе. Убедись, что тип связки подходит по смыслу. Добавочное придаточное выделяй запятыми. В уточняющем запятые не нужны.',
     note: 'Редактируй по одному признаку за проход. У условного определи время условия и результата; у despite ожидай существительное или -ing; у however разделяй самостоятельные предложения.',
     examples: ['The list of changes is on the desk.', 'The report, which was published yesterday, raises concerns.', 'Despite facing difficulties, they continued.'],
     practice: [
@@ -959,4 +959,245 @@ const grammarLessons = {
       ['If they had checked the figures yesterday, the report ___ (be) accurate now. (would)', 'would be'],
     ],
   },
+};
+
+// Each card pairs a usage cue with the parts of a pattern and a matching example.
+const grammarCards = {
+  'Present Simple / Continuous': [
+    ['Present Simple', 'Привычки, факты, состояния', 'I/you/we/they + V | he/she/it + V-s', 'Mila *works* at a bank.'],
+    ['Present Continuous', 'Действие сейчас или временная ситуация', 'am / is / are | + V-ing', 'This week she *is working* from home.'],
+    ['Вопрос и отрицание', 'В Simple нужен do/does, а в Continuous используется be', 'does + подлежащее + V? | am/is/are + not + V-ing', '*Does* he usually *drive*? He *isn’t driving* today.'],
+  ],
+  'Questions / word order': [
+    ['Вопрос с be', 'Состояние, место или описание', 'am / is / are | + подлежащее | + остальная часть?', '*Are your neighbours* friendly?'],
+    ['Вопрос со смысловым глаголом', 'Действие или привычка', 'where / what / when… | + do / does | + подлежащее + V?', 'Where *does your brother work*?'],
+    ['Вопрос к подлежащему', 'Кто сам выполняет действие?', 'who / what | + глагол?', '*Who calls* you?'],
+  ],
+  'Past Simple': [
+    ['Утверждение', 'Событие завершилось в прошлом', 'подлежащее | + V2 или -ed', 'We *went* home early.'],
+    ['Вопрос и отрицание', 'После did возвращается начальная форма', 'did + подлежащее + V? | didn’t + V', '*Did* she *go*? She *didn’t go*.'],
+    ['Глагол be', 'Был, была, были', 'was / were | wasn’t / weren’t', '*Were* you at work? I *wasn’t* there.'],
+  ],
+  'Going to / will / Present Continuous': [
+    ['Going to', 'Намерение или прогноз по признакам', 'am / is / are | + going to | + V', 'Look at the clouds. It *is going to rain*.'],
+    ['Will', 'Решение сейчас, обещание, прогноз-мнение', 'will / won’t | + V', 'You look cold. I *will shut* the window.'],
+    ['Present Continuous', 'Уже есть договорённость', 'am / is / are | + V-ing | + время в будущем', 'We *are meeting* at four.'],
+  ],
+  'Countable / uncountable; quantifiers': [
+    ['Исчисляемые', 'Можно посчитать поштучно', 'many / (a) few | + множественное число', 'There are *a few apples* left.'],
+    ['Неисчисляемые', 'Вещество, масса или понятие', 'much / (a) little | + неисчисляемое', 'There is *a little cheese* left.'],
+    ['Some / any', 'Утверждение и просьба / нейтральный вопрос и отрицание', 'some + bread | any + bread | a lot of + оба типа', 'Could I have *some* bread? We don’t have *any*.'],
+  ],
+  'There is/are; prepositions; articles': [
+    ['There is / are', 'Сообщаем, что есть в каком-то месте', 'is + один предмет или вещество | are + несколько', 'There *is a lamp*. *Are there any shops* nearby?'],
+    ['In / on / between', 'Показываем положение предмета', 'in → внутри | on → на поверхности | between → между', 'The keys are *in* the drawer. The lamp is *on* the desk.'],
+    ['A/an → the', 'Вводим предмет, затем говорим о нём', 'a/an + один неконкретный | the + известный', 'There is *a lamp*. *The lamp* is next to the window.'],
+  ],
+  'Comparatives / superlatives': [
+    ['Comparative', 'Сравниваем два предмета', 'короткое + -er | more + длинное | + than', 'This room is *bigger than* that one.'],
+    ['Superlative', 'Выделяем самый выраженный признак', 'the + короткое + -est | the most + длинное', 'That was *the most difficult* question.'],
+    ['Равенство и исключения', 'Одинаковая степень или особая форма', 'as + adjective + as | good → better → best', 'The bus is *as fast as* the train.'],
+  ],
+  'Should / must / have to': [
+    ['Should', 'Совет или рекомендация', 'should / shouldn’t | + V', 'You *should take* a break.'],
+    ['Must / have to', 'Требование, правило или необходимость', 'must + V | have/has to + V | had to + V', 'We *have to show* our tickets.'],
+    ['Mustn’t / don’t have to', 'Запрет / отсутствует обязанность', 'mustn’t → нельзя | don’t have to → можно не делать', 'You *mustn’t smoke*. You *don’t have to bring* a towel.'],
+  ],
+  'Present Perfect vs Past Simple': [
+    ['Present Perfect', 'Опыт, результат сейчас, ещё текущий период', 'have / has | + V3', 'I *have lost* my keys. I can’t open the door.'],
+    ['Past Simple', 'Есть завершённый период или точка в прошлом', 'V2 / -ed | did / didn’t + V', 'I *lost* my keys last Saturday.'],
+    ['От опыта к деталям', 'Сначала спрашиваем об опыте, затем о дате', 'Have you ever + V3? | When did you + V?', '*Have you ever been* to Prague? When *did you go*?'],
+  ],
+  'Gerund / infinitive': [
+    ['Глагол + -ing', 'После enjoy, avoid, finish, keep, mind', 'enjoy / avoid / finish | + V-ing', 'I *enjoy reading* on the train.'],
+    ['Глагол + to', 'После want, decide, hope, need, plan, agree', 'decide / hope / need | + to + V', 'We *decided to stay*.'],
+    ['После предлога', 'Предлог сохраняется, действие получает -ing', 'at / in / about | + V-ing', 'She’s *interested in learning* to cook.'],
+  ],
+  'Relative clauses: who / which / that / where': [
+    ['Who / which / that', 'Уточняем человека или предмет', 'человек → who / that | предмет → which / that', 'A neighbour *who works nights* sleeps during the day.'],
+    ['Where', 'Уточняем, где произошло действие', 'место | + where | + подлежащее + глагол', 'This is the café *where we met*.'],
+    ['Когда можно опустить', 'Связующее слово служит дополнением', 'предмет | + (that / which) | + подлежащее + глагол', 'This is the bag *(that) I bought* yesterday.'],
+  ],
+  'Past Continuous / Past Simple': [
+    ['Past Continuous', 'Процесс в конкретный момент прошлого', 'was / were | + V-ing', 'I *was cooking* at eight.'],
+    ['Past Simple', 'Завершённое или прервавшее действие', 'V2 / -ed | did / didn’t + V', 'The phone *rang*.'],
+    ['Фон и событие', 'Длинное действие продолжается до короткого', 'was/were + V-ing | when + Past Simple', 'I *was cooking* when the phone *rang*.'],
+  ],
+  'Zero / First Conditional': [
+    ['Zero Conditional', 'Закономерность или привычный результат', 'if + Present Simple | → Present Simple', 'If you *heat* ice, it *melts*.'],
+    ['First Conditional', 'Реальный возможный сценарий в будущем', 'if + Present Simple | → will + V', 'If the rain *stops*, we *will go* out.'],
+    ['Unless', 'Условие «если не»', 'unless | = if … not', 'We’ll go out *unless it rains*.'],
+  ],
+  'Present Perfect: for / since / yet / already': [
+    ['For / since', 'Как долго? / с какого момента?', 'for + отрезок | since + точка или событие', 'We’ve been friends *for ten years*, *since 2016*.'],
+    ['Already', 'Результат уже есть', 'have / has | + already | + V3', 'I have *already sent* the email.'],
+    ['Yet', 'Ожидаемый результат', 'вопрос или отрицание | + yet в конце', 'Have you sent it *yet*? I haven’t sent it *yet*.'],
+  ],
+  'Polite requests / indirect questions': [
+    ['Could you / would you', 'Вежливая просьба или просьба разрешить действие', 'could/would you + V? | would you mind + V-ing?', '*Could you send* the address? *Would you mind waiting*?'],
+    ['Косвенный wh-вопрос', 'Прямой порядок после where, when, why…', 'where / when / why | + подлежащее | + глагол', 'Could you tell me *where it is*?'],
+    ['Косвенный вопрос да/нет', 'Вместо вопросительного слова ставим if/whether', 'if / whether | + подлежащее | + глагол', 'Do you know *whether the station is open*?'],
+  ],
+  'Too / enough; so / such': [
+    ['Too / enough', 'Превышение меры / достаточность', 'too + adjective | adjective + enough | enough + noun', 'It’s *too cold*. We don’t have *enough blankets*.'],
+    ['So', 'Усиливаем признак или способ действия', 'so | + adjective / adverb | + that…', 'She ran *so quickly* that I fell behind.'],
+    ['Such', 'Усиливаем весь оборот с существительным', 'such | + (a/an) + adjective + noun | + that…', 'It was *such a hot day* that we stayed in the shade.'],
+  ],
+  'Used to / would / be used to': [
+    ['Used to', 'Прошлая привычка или состояние', 'used to + V | did(n’t) use to + V', 'I *used to live* in a village.'],
+    ['Would', 'Повторяющееся действие в уже заданном прошлом', 'would | + V', 'In summer we *would walk* to the river every morning.'],
+    ['Be / get used to', 'Быть привыкшим / привыкать', 'be / get used to | + noun / V-ing', 'I’m *getting used to working* at night.'],
+  ],
+  'Passive voice: present / past': [
+    ['Present Simple passive', 'Действие происходит обычно или регулярно', 'am / is / are | + V3', 'The offices *are cleaned* every evening.'],
+    ['Past Simple passive', 'Действие было выполнено в прошлом', 'was / were | + V3', 'The package *was delivered* yesterday.'],
+    ['Вопрос и исполнитель', 'Be ставим первым, исполнителя можно назвать через by', 'was / were + подлежащее + V3? | by + исполнитель', '*Were* these photos *taken by* Sam?'],
+  ],
+  'Reported speech: statements': [
+    ['Сдвиг времени', 'Передаём слова из прошлого', 'Present → Past | Past / Present Perfect → Past Perfect', '“I live here.” → She said she *lived* there.'],
+    ['Модальные формы', 'Смотрим из прошлого на возможность или будущее', 'will → would | can → could', '“I’ll call.” → He said he *would call*.'],
+    ['Say / tell', 'С tell называем, кому сказали', 'said + (that)… | told + кому + (that)…', 'He *told me* he was tired.'],
+  ],
+  'Modals of deduction: present': [
+    ['Must', 'По признакам это почти наверняка так', 'must | + V / be + V-ing', 'The lights are on. Someone *must be* home.'],
+    ['May / might / could', 'Есть возможное объяснение', 'may / might / could | + V / be + V-ing', 'They *might be sleeping*.'],
+    ['Can’t', 'Признаки исключают предположение', 'can’t | + V / be + V-ing', 'Dan is in Paris. That *can’t be* him.'],
+  ],
+  'Second Conditional': [
+    ['Условие', 'Нереальная или маловероятная ситуация сейчас', 'if | + Past Simple / were', '*If we lived* closer, we would meet more often.'],
+    ['Результат', 'Что могло бы произойти', 'would / could / might | + V', 'If I spoke Italian, I *could apply*.'],
+    ['Совет', 'Представляем себя на месте собеседника', 'if I were you | → I would + V', '*If I were you*, I *would ask* for help.'],
+  ],
+  'Future forms: predictions / plans': [
+    ['Will', 'Мнение о будущем, обещание, решение сейчас', 'will / won’t | + V', 'I think the price *will rise*.'],
+    ['Going to', 'Намерение или вывод по видимым признакам', 'am / is / are | + going to | + V', 'Look at the clouds. It’s *going to rain*.'],
+    ['Future Continuous', 'Процесс в указанный будущий момент', 'will be | + V-ing', 'At six tomorrow I *will be flying* to Helsinki.'],
+  ],
+  'Articles and generalisation': [
+    ['A / an', 'Один неконкретный предмет или профессия', 'a + согласный звук | an + гласный звук', 'Maya is *an engineer*.'],
+    ['The', 'Предмет или группа определены контекстом', 'the | + конкретное существительное', '*The water in this bottle* is cold.'],
+    ['Без артикля', 'Вещи в целом или вещество вообще', '∅ + множественное | ∅ + неисчисляемое', '*Water* is essential. *Books* help me relax.'],
+  ],
+  'Linkers: because / although / despite / however': [
+    ['Because / because of', 'Причина', 'because + предложение | because of + существительное', 'We waited *because the bus was late*.'],
+    ['Although / despite', 'Препятствие и неожиданный результат', 'although + предложение | despite + noun / V-ing', '*Although it rained*, we walked. We walked *despite the rain*.'],
+    ['However', 'Противопоставляем две отдельные мысли', 'предложение. | However, + предложение', 'The tickets were expensive. *However, we bought them*.'],
+  ],
+  'Present Perfect Continuous vs Simple': [
+    ['Perfect Simple', 'Готовый результат, количество или состояние', 'have / has | + V3', 'I *have written* three emails.'],
+    ['Perfect Continuous', 'Длительность, процесс или видимые следы', 'have / has | + been | + V-ing', 'I *have been writing* emails all morning.'],
+    ['Глаголы состояния', 'Know, own и believe обычно употребляются в Simple', 'have / has | + known / owned / believed', 'We *have known* Anna since school.'],
+  ],
+  'Modals: obligation, permission, prohibition': [
+    ['Обязанность', 'Требование или правило', 'must + V | have to + V | had to + V', 'Staff *have to wear* a badge.'],
+    ['Разрешение', 'Можно ли выполнить действие?', 'can / may | + V', '*May I take* a photo here?'],
+    ['Запрет и необязательность', 'Нельзя / можно не делать', 'mustn’t + V | needn’t / don’t have to + V', 'You *mustn’t enter*. You *needn’t bring* a key.'],
+  ],
+  'Past Perfect / narrative tenses': [
+    ['Past Perfect', 'Раньше точки отсчёта в прошлом', 'had | + V3', 'The train *had left* by the time I arrived.'],
+    ['Past Continuous', 'Фон или незавершённое действие', 'was / were | + V-ing', 'It *was raining* when we set off.'],
+    ['Past Simple', 'Следующее событие основной истории', 'V2 / -ed | did / didn’t + V', 'I *opened* the door and *turned* on the light.'],
+  ],
+  'Causative: have/get something done': [
+    ['Have/get something done', 'Работу выполняет кто-то другой', 'have / get | + предмет | + V3', 'I *had my shoes repaired*.'],
+    ['Время меняется в have/get', 'Основное действие остаётся в V3', 'had / am getting / will have | + предмет + V3', 'We *are getting* the walls *painted*.'],
+    ['Назван исполнитель', 'Строим фразу вокруг человека', 'have + человек + V | get + человек + to + V', 'I *got Sam to repair* the tap.'],
+  ],
+  'Concession and contrast': [
+    ['Even though', 'Реальный факт вопреки результату', 'even though | + подлежащее + глагол', '*Even though the route was long*, we enjoyed it.'],
+    ['Whereas', 'Сопоставляем два факта', 'первый факт | whereas | второй факт', 'One method is cheap, *whereas* the other is faster.'],
+    ['Nevertheless', 'Результат верен несмотря на предыдущее', 'предложение. | Nevertheless, + предложение', 'The deadline was tight. *Nevertheless, they finished* on time.'],
+  ],
+  'Reported questions / reporting verbs': [
+    ['Ask', 'Передаём вопрос с прямым порядком слов', 'ask | + if / whether / wh-word | + подлежащее + глагол', 'She asked me *where I lived*.'],
+    ['Suggest', 'Предлагаем действие', 'suggest | + V-ing | или that + предложение', 'She *suggested checking* again.'],
+    ['Warn / advise / promise', 'Предупреждение, совет или обещание', 'warn / advise + кому + (not) to + V | promise + to + V', 'Maya *warned us not to hurry*.'],
+  ],
+  'Future Perfect / Future Continuous': [
+    ['Future Perfect', 'Результат к будущей точке', 'will have | + V3 | by Friday', 'By noon we *will have finished* the work.'],
+    ['Future Continuous', 'Процесс в будущей точке', 'will be | + V-ing | at noon', 'At noon we *will be having* lunch.'],
+    ['By the time', 'Временная граница задаётся придаточным', 'by the time + Present Simple | → will have + V3', 'By the time you *arrive*, I *will have left*.'],
+  ],
+  'Third Conditional': [
+    ['Условие', 'Переосмысливаем событие прошлого', 'if | + had / hadn’t | + V3', '*If I had known*, I would have helped.'],
+    ['Результат', 'То, что произошло бы в другом прошлом', 'would / could / might | + have | + V3', 'If we hadn’t stopped, we *might have caught* the train.'],
+    ['Вопрос', 'Спрашиваем о воображаемом результате', 'what + would + подлежащее + have + V3 | if + had + V3?', '*What would you have done* if you had been there?'],
+  ],
+  'Past modals: deduction and criticism': [
+    ['Вывод о прошлом', 'Уверенное, возможное или невозможное объяснение', 'must / might / can’t | + have | + V3', 'The floor is wet. It *must have rained*.'],
+    ['Отрицательное предположение', 'Возможно, этого не произошло', 'may / might | + not have | + V3', 'She *might not have seen* the email.'],
+    ['Оценка прошлого', 'Сожаление или критика', 'should / shouldn’t | + have | + V3', 'I *should have checked* the address.'],
+  ],
+  'Passive: complex forms': [
+    ['Modal passive', 'Действие требуется, разрешено или возможно', 'must / can / should | + be | + V3', 'The samples *must be stored* safely.'],
+    ['Perfect passive', 'Готовый результат', 'have / has / had | + been | + V3', 'The samples *have been stored*.'],
+    ['Continuous passive', 'Действие идёт сейчас или шло тогда', 'am / is / are / was / were | + being | + V3', 'The machine *is being tested* now.'],
+  ],
+  'Relative clauses: defining / non-defining': [
+    ['Defining', 'Уточняем, какая часть группы имеется в виду', 'без запятых | who / which / that / whose', 'The students *who passed* received a certificate.'],
+    ['Non-defining', 'Добавляем сведение к уже понятному предмету', 'две запятые | who / which / whose / where', 'Eli, *who lives nearby*, came to help.'],
+    ['Which о целом событии', 'Комментируем предыдущую мысль', 'предложение, | which + продолжение', 'The bus was late, *which made us miss our train*.'],
+  ],
+  'Gerund / infinitive with meaning change': [
+    ['Stop', 'Прекратить действие / остановиться, чтобы сделать другое', 'stop + V-ing | stop + to + V', 'I *stopped running* and *stopped to drink* some water.'],
+    ['Remember', 'Вспомнить прошлое / не забыть сделать', 'remember + V-ing | remember + to + V', 'I *remember saving* it. *Remember to save* the new version.'],
+    ['Try / regret', 'Способ / попытка, сожаление / формальное сообщение', 'try / regret + V-ing | try / regret + to + V', '*Try restarting* it. I *tried to restart* it, but the button was broken.'],
+  ],
+  'Quantifiers: fewer / less / amount / number': [
+    ['Fewer / less', 'Считаем предметы / измеряем количество вещества или степень', 'fewer + множественное | less + неисчисляемое', 'We made *fewer mistakes* and used *less paper*.'],
+    ['A number of / the number of', 'Несколько / количество как показатель', 'a number of + глагол во множественном | the number of + глагол в единственном', 'A number of applicants *were* late. The number *was* higher.'],
+    ['Amount / deal', 'Величина или большой объём неисчисляемого', 'the amount of + noun | a great deal of + noun', 'It took *a great deal of time*.'],
+  ],
+  'Mixed Conditionals': [
+    ['Прошлое → настоящее', 'Другое прошлое изменило бы ситуацию сейчас', 'if + had + V3 | → would + V', 'If I *had taken* that job, I *would live* abroad now.'],
+    ['Настоящее → прошлое', 'Постоянное состояние объясняет прошлое событие', 'if + Past Simple / were | → would have + V3', 'If I *were* more patient, I *wouldn’t have interrupted* her yesterday.'],
+  ],
+  'Participle clauses': [
+    ['-ing', 'Активный фон или причина', 'V-ing | + главное предложение с тем же подлежащим', '*Walking home*, I saw a fox.'],
+    ['V3', 'Пассивная характеристика или причина', 'V3 | + главное предложение', '*Built in 1890*, the house needs repairs.'],
+    ['Having + V3', 'Действие завершилось до основного', 'having | + V3 | + главное предложение', '*Having finished the report*, Maya sent it.'],
+  ],
+  'Hedging and polite disagreement': [
+    ['May / might / could', 'Показываем, что вывод пока возможен', 'may / might / could | + V', 'The change *might reduce* costs.'],
+    ['Seem / tend', 'Впечатление или общая тенденция', 'seem / tend + to + V | it seems that…', 'The figures *seem to support* this view.'],
+    ['Вежливое несогласие', 'Признаём мысль и уточняем возражение', 'I see your point, | but…', '*I see your point, but* the sample is small.'],
+  ],
+  'Emphasis: cleft sentences': [
+    ['It-cleft', 'Выделяем человека, предмет, место или время', 'it is / was | + выделение | + that / who…', '*It was on Tuesday that* we met.'],
+    ['What-cleft', 'Подводим к главной мысли', 'what + предложение | + is / was | + выделение', '*What surprised me was* the response.'],
+  ],
+  'Noun clauses / whether / that': [
+    ['That-clause', 'Передаём утверждение или факт', '(that) | + подлежащее + глагол', 'They claim *that the system is safe*.'],
+    ['Whether / if', 'Передаём вопрос да/нет', 'whether / if | + подлежащее + глагол', 'I wonder *whether it works*.'],
+    ['What-clause', 'Назначаем роль тому, о чём идёт речь', 'what | + прямой порядок слов', '*What she said* surprised me.'],
+  ],
+  'Formal register / nominalisation': [
+    ['Глагол → существительное', 'Делаем действие темой предложения', 'decide → decision | improve → improvement', 'The committee reached *a decision*.'],
+    ['Формальный выбор слов', 'Точные выражения для отчёта или письма', 'about → regarding | ask for → request', 'I am writing *regarding* your application.'],
+  ],
+  'Adverb placement / degree': [
+    ['Частота', 'Обычная позиция зависит от типа глагола', 'often + V | be + often | auxiliary + often + V', 'Sam *is usually* home by six.'],
+    ['Степень', 'Насколько выражен признак?', 'degree adverb | + adjective / adverb', 'The results are *substantially different*.'],
+    ['Образ действия', 'Как именно выполняется действие?', 'глагол + дополнение | + manner adverb', 'She checked the details *carefully*.'],
+  ],
+  'Advanced conditional alternatives': [
+    ['Provided that / as long as', 'Условия, на которых возможен результат', 'provided (that) / as long as | + Present Simple', 'You can borrow the car *as long as you return it tonight*.'],
+    ['In case', 'Готовимся заранее к возможной ситуации', 'действие сейчас | in case + возможная ситуация', 'Take cash *in case the machine doesn’t accept cards*.'],
+    ['Unless', 'Условие «если не»', 'unless | = if … not', 'We’ll go *unless the weather gets worse*.'],
+  ],
+  'Reference and cohesive devices': [
+    ['This / these + noun', 'Называем, к какой мысли отсылаемся', 'this + singular | these + plural', 'The fare rose sharply. *This increase* affected commuters.'],
+    ['One / ones', 'Заменяем повторное исчисляемое слово', 'one → один предмет | ones → несколько', 'I’ll take *the blue ones*.'],
+    ['Former / latter', 'Ссылаемся на один из двух элементов', 'the former → первый | the latter → второй', 'We discussed rail and road transport. *The former* is cheaper here.'],
+  ],
+  'Comparison and trend language': [
+    ['From / to', 'Исходное и конечное значения', 'rise / fall | from X | to Y', 'Sales rose *from 80* units *to 100*.'],
+    ['By / of', 'Размер изменения после глагола или существительного', 'rose / fell + by | a rise / fall + of', 'The rate fell *by five percentage points*.'],
+    ['As … as', 'Сравниваем кратность', 'twice / three times | + as + adjective + as', 'The second figure is *twice as high as* the first.'],
+  ],
+  'Revision: complex sentences and editing': [
+    ['Согласование', 'Находим главное слово подлежащего', 'главное существительное | → форма глагола', 'The *list* of changes *is* on the desk.'],
+    ['Связка и её продолжение', 'Проверяем, следует ли фраза или отдельное предложение', 'despite + noun / V-ing | however, + предложение', '*Despite facing* difficulties, they continued.'],
+    ['Роль придаточного', 'Уточнение или дополнительный комментарий', 'defining → без запятых | non-defining → с запятыми', 'The report, *which was published yesterday*, raises concerns.'],
+  ],
 };
