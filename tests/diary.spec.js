@@ -47,6 +47,11 @@ test("the Pages URL and index work offline after the first visit", async ({ page
     await page.locator("#sessionMinutes").fill("45");
     await page.goto("index.html");
     await expect(page.locator("#sessionMinutes")).toHaveValue("45");
+    await page.getByRole("tab", {name: "Глоссарий"}).click();
+    await page.getByLabel("Поиск правила").fill("past participle");
+    const participles = page.locator(".glossary-topic").filter({hasText: "Причастия и причастные обороты"});
+    await participles.getByRole("button", {name: "V3", exact: true}).click();
+    await expect(page.locator("#grammar-rule-48-1")).toBeFocused();
   } finally {
     await context.setOffline(false);
   }
