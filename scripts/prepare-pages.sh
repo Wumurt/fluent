@@ -2,7 +2,7 @@
 set -euo pipefail
 
 source_commit=$(git rev-parse --verify HEAD)
-site_paths=(.nojekyll index.html sw.js)
+site_paths=(.nojekyll grammar.js index.html sw.js)
 site_entries=$(git ls-tree "$source_commit" -- "${site_paths[@]}")
 mapfile -t entries <<< "$site_entries"
 if [[ ${#entries[@]} -ne ${#site_paths[@]} ]] ||

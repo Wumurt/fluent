@@ -5,6 +5,7 @@ const port = Number(process.env.FLUENT_PORT ?? 4173);
 const routes = new Map([
   ["/fluent/", ["index.html", "text/html; charset=utf-8"]],
   ["/fluent/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/fluent/grammar.js", ["grammar.js", "text/javascript; charset=utf-8"]],
   ["/fluent/sw.js", ["sw.js", "text/javascript; charset=utf-8"]],
 ]);
 
