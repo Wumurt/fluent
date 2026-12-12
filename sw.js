@@ -1,5 +1,5 @@
-const CACHE_PREFIX = "more-fluent-";
-const CACHE_NAME = CACHE_PREFIX + "1.0.0";
+const CACHE_PREFIX = "fluent-";
+const CACHE_NAME = CACHE_PREFIX + "1.1.0";
 const scope = self.registration.scope;
 const entry = new URL("index.html", scope).href;
 
