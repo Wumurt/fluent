@@ -43,7 +43,7 @@ test("the Pages URL and index work offline after the first visit", async ({ page
     await extra.locator("summary").click();
     await extra.locator("input").first().fill("cycles");
     await extra.getByRole("button", {name: "Проверить дополнительные ответы"}).click();
-    await expect(extra.getByRole("status")).toHaveText("Верно 1 из 1 · всего заданий 12");
+    await expect(extra.getByRole("status")).toHaveText("Верно 1 из 1 · всего заданий 15");
     await page.locator("#sessionMinutes").fill("45");
     await page.goto("index.html");
     await expect(page.locator("#sessionMinutes")).toHaveValue("45");

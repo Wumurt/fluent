@@ -17,7 +17,8 @@ test("the full course has theory, unique exercises and answer keys", async ({ pa
         continue;
       }
       if (![theory.use, theory.form, theory.note].every((part) => part.trim()) ||
-          theory.examples.length < 2 || theory.practice.length !== 12 || q.length !== 3) {
+          theory.examples.length < 2 || theory.practice.length < 12 ||
+          theory.practice.length > 20 || q.length !== 3) {
         errors.push(g + ": incomplete theory or exercises");
       }
       const prompts = theory.practice.map(([prompt]) => prompt.trim().toLowerCase());
@@ -40,7 +41,8 @@ test("the full course has theory, unique exercises and answer keys", async ({ pa
       const review = week % 5 === 0;
       const main = miniQuizQuestions(week, 0);
       const extra = extraQuizGroups(week).flatMap(({questions}) => questions);
-      if (main.length !== (review ? 12 : 3) || extra.length !== (review ? 16 : 12)) {
+      const expectedExtra = review ? 16 : grammarLessons[weekUnits(week)[0].g].practice.length;
+      if (main.length !== (review ? 12 : 3) || extra.length !== expectedExtra) {
         errors.push("Wrong quiz size for week " + week);
       }
       const wrapUp = miniQuizQuestions(week, 4);
@@ -49,6 +51,16 @@ test("the full course has theory, unique exercises and answer keys", async ({ pa
             new Set(quiz.map(({id}) => id)).size !== quiz.length) {
           errors.push("Invalid question IDs or answers in week " + week);
         }
+      }
+    }
+
+    for (const [field, originalField] of [["reading", "reading"], ["audio", "audio"],
+        ["grammar", "s"], ["speaking", "s"], ["writing", "w"]]) {
+      const originals = new Set(units.map((unit) => unit[originalField]));
+      const reviews = moduleReviews.map((review) => review[field]);
+      if (reviews.length !== 12 || new Set(reviews).size !== 12 ||
+          reviews.some((value) => !value?.trim() || originals.has(value))) {
+        errors.push("Missing or repeated review material: " + field);
       }
     }
     return errors;
@@ -67,7 +79,7 @@ test("optional practice checks only attempted answers and preserves the main qui
   await page.goto("./");
   const theory = page.locator(".grammar-topic");
   await expect(theory.getByRole("heading", {level: 4})).toHaveText("Present Simple / Continuous");
-  await expect(theory.locator(".grammar-rule")).toHaveCount(3);
+  await expect(theory.locator(".grammar-rule")).toHaveCount(4);
   await expect(theory.locator("mark").filter({hasText: "is working"})).toBeVisible();
   await expect(theory.getByLabel("Схема").first()).toContainText("he/she/it + V-s");
   await expect(theory.getByText("Как построить")).toBeHidden();
@@ -84,7 +96,7 @@ test("optional practice checks only attempted answers and preserves the main qui
 
   const extra = page.locator("details[data-quiz-panel='extra']");
   const extraFields = extra.locator("input");
-  await expect(extraFields).toHaveCount(12);
+  await expect(extraFields).toHaveCount(15);
   await expect(extraFields.first()).toBeHidden();
   await extra.locator("summary").click();
   await expect(extraFields.first()).toBeVisible();
@@ -94,7 +106,7 @@ test("optional practice checks only attempted answers and preserves the main qui
   await extraFields.nth(1).fill("knocks");
   await extraFields.nth(2).fill("do  not play");
   await extra.getByRole("button", {name: "Проверить дополнительные ответы"}).click();
-  await expect(extra.getByRole("status")).toHaveText("Верно 2 из 3 · всего заданий 12");
+  await expect(extra.getByRole("status")).toHaveText("Верно 2 из 3 · всего заданий 15");
   await expect(extra.locator("#feedback-extra0-1")).toHaveText("Ключ: is knocking");
   await expect(extra.locator("#feedback-extra0-3")).toBeEmpty();
   await expect(main.getByRole("status")).toHaveText("3/3 · 100% по ключам");
@@ -110,7 +122,7 @@ test("the review week covers all four topics with 16 optional questions", async 
   await page.goto("./");
   await page.locator("[data-week='5']").click();
   await expect(page.locator(".grammar-topic")).toHaveCount(4);
-  await expect(page.locator(".grammar-review[open]")).toHaveCount(1);
+  await expect(page.locator(".grammar-review[open]")).toHaveCount(0);
   const pastTopic = page.locator(".grammar-review").filter({has: page.getByRole("heading", {name: "Past Simple", exact: true})});
   await pastTopic.locator("summary").first().click();
   await expect(pastTopic.locator(".grammar-rule").first()).toBeVisible();
@@ -121,6 +133,52 @@ test("the review week covers all four topics with 16 optional questions", async 
   await expect(extra.getByRole("heading", {name: "Past Simple", exact: true})).toBeVisible();
   await page.locator("[data-day='1']").click();
   await expect(page.locator(".grammar-practice")).toHaveCount(0);
+});
+
+test("the first lesson distinguishes the gerund from the participle and checks both", async ({ page }) => {
+  await page.goto("./");
+  const theory = page.locator(".grammar-theory");
+  await expect(theory.getByRole("heading", {name: "Герундий"})).toBeVisible();
+  await expect(theory.getByText("am / is / are", {exact: true})).toBeVisible();
+  await expect(theory.getByText("+ причастие с -ing", {exact: true})).toBeVisible();
+  await theory.getByText("Подробнее о правиле").click();
+  await expect(theory.getByText(/причастие настоящего времени \(present participle\)/)).toBeVisible();
+
+  const extra = page.locator(".grammar-practice");
+  await extra.locator("summary").click();
+  await extra.locator("[data-response='extra0-12']").fill("present participle");
+  await extra.locator("[data-response='extra0-13']").fill("герундий");
+  await extra.locator("[data-response='extra0-14']").fill("making");
+  await extra.getByRole("button", {name: "Проверить дополнительные ответы"}).click();
+  await expect(extra.getByRole("status")).toHaveText("Верно 3 из 3 · всего заданий 15");
+});
+
+test("weeks five and ten signal review and use new reading, audio, speaking and writing", async ({ page }) => {
+  await page.goto("./");
+  for (const [module, first, last, reading, audio, speaking, writing] of [
+    ["0", 1, 5, "Amir usually works from home", "Hi, Eva", "A new neighbour wants", "short note to a new neighbour"],
+    ["1", 6, 10, "There is a small park", "The park has two gates", "Plan an inexpensive picnic", "friends joining your picnic"],
+  ]) {
+    await page.locator("#moduleSelect").selectOption(module);
+    await page.locator("[data-day='1']").click();
+    const readingBlock = page.locator("#taskList .english").first();
+    await expect(readingBlock).not.toContainText(reading);
+    await page.locator(`[data-week="${last}"]`).click();
+    await expect(page.locator(`[data-week="${last}"]`)).toContainText("Повтор");
+    await expect(page.locator("#phase")).toContainText(`Темы недель с ${first} по ${last - 1}`);
+    await expect(readingBlock).toContainText(reading);
+
+    await page.locator("[data-day='2']").click();
+    await expect(page.locator("#taskList [data-audio]")).toHaveCount(1);
+    const transcript = page.locator("#taskList details").first();
+    await transcript.locator("summary").click();
+    await expect(transcript.locator(".english")).toContainText(audio);
+
+    await page.locator("[data-day='3']").click();
+    await expect(page.locator("#taskList .english").first()).toContainText(speaking);
+    await page.locator("[data-day='4']").click();
+    await expect(page.locator("#taskList .english").first()).toContainText(writing);
+  }
 });
 
 test("repaired prompts reuse saved answers and accept equivalent grammar forms", async ({ page }) => {
