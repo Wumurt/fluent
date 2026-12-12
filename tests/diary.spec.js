@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-test("the Pages entry point displays More Fluent and saves lesson progress", async ({ page }) => {
+test("the Pages entry point displays Fluent and saves lesson progress", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
   const response = await page.goto("./");
   expect(response.status()).toBe(200);
-  await expect(page).toHaveTitle("More Fluent · English A2 → B2");
-  await expect(page.locator(".brand")).toHaveText("MORE FLUENT.");
-  await expect(page.locator("footer")).toContainText("More Fluent.");
+  await expect(page).toHaveTitle("Fluent · English A2 → B2");
+  await expect(page.locator(".brand")).toHaveText("FLUENT.");
+  await expect(page.locator("footer")).toContainText("Fluent.");
+  await expect(page.getByRole("heading", { name: "Fluent", exact: true })).toBeVisible();
+  await expect(page.getByText("Speak with Confidence", { exact: true })).toBeVisible();
   await expect(page.locator("#totalDone")).toHaveText("0 / 300");
 
   await page.locator("#sessionMinutes").fill("50");
@@ -29,7 +31,7 @@ test("the Pages entry point displays More Fluent and saves lesson progress", asy
 test("the Pages URL and index work offline after the first visit", async ({ page, context }) => {
   await page.goto("./");
   await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL))
-    .toMatch(/\/more-fluent\/sw\.js$/);
+    .toMatch(/\/fluent\/sw\.js$/);
   await page.locator("#sessionNotes").fill("Saved before going offline.");
 
   await context.setOffline(true);

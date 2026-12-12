@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const directory = mkdtempSync(join(tmpdir(), "more-fluent-browser-"));
+const directory = mkdtempSync(join(tmpdir(), "fluent-browser-"));
 const child = spawn(
   process.execPath,
   ["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)],
@@ -14,7 +14,7 @@ const child = spawn(
       ...process.env,
       TMPDIR: directory,
       CLAUDE_CODE_TMPDIR: directory,
-      MORE_FLUENT_TEST_ARTIFACTS: directory,
+      FLUENT_TEST_ARTIFACTS: directory,
     },
   },
 );

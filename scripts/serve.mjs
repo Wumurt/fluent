@@ -1,11 +1,11 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
-const port = Number(process.env.MORE_FLUENT_PORT ?? 4173);
+const port = Number(process.env.FLUENT_PORT ?? 4173);
 const routes = new Map([
-  ["/more-fluent/", ["index.html", "text/html; charset=utf-8"]],
-  ["/more-fluent/index.html", ["index.html", "text/html; charset=utf-8"]],
-  ["/more-fluent/sw.js", ["sw.js", "text/javascript; charset=utf-8"]],
+  ["/fluent/", ["index.html", "text/html; charset=utf-8"]],
+  ["/fluent/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/fluent/sw.js", ["sw.js", "text/javascript; charset=utf-8"]],
 ]);
 
 createServer(async (request, response) => {
@@ -24,5 +24,5 @@ createServer(async (request, response) => {
     response.writeHead(500).end();
   }
 }).listen(port, "127.0.0.1", () => {
-  console.log(`http://127.0.0.1:${port}/more-fluent/`);
+  console.log(`http://127.0.0.1:${port}/fluent/`);
 });
