@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "fluent-";
-const CACHE_NAME = CACHE_PREFIX + "1.2.0";
+const CACHE_NAME = CACHE_PREFIX + "1.3.0";
 const scope = self.registration.scope;
 const entry = new URL("index.html", scope).href;
 const grammar = new URL("grammar.js", scope).href;
