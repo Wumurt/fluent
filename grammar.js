@@ -1,9 +1,9 @@
 const grammarLessons = {
   'Present Simple / Continuous': {
     use: 'Present Simple описывает привычку, факт или состояние. Present Continuous описывает действие, которое идёт сейчас, или временную ситуацию вокруг момента речи.',
-    form: 'Simple: I/you/we/they + глагол, he/she/it + глагол с -s. В вопросе и отрицании ставь do/does, а глагол оставляй без -s. Continuous: am/is/are + -ing. В вопросе перенеси am/is/are перед подлежащим, в отрицании добавь not.',
-    note: 'Usually и every day часто указывают на привычку. Now и this week указывают на процесс или временную ситуацию. Глаголы состояния know, want, need и believe обычно употребляются в Simple.',
-    examples: ['Mila works at a bank, but this week she is working from home.', 'Does he usually drive? No, and he is not driving today.', 'I know the answer.'],
+    form: 'В Simple после I/you/we/they ставь начальную форму, после he/she/it добавь к ней -s. В вопросах и отрицаниях после do/does ставь начальную форму. В Continuous ставь am/is/are и причастие настоящего времени (present participle) с -ing. В вопросе перенеси am/is/are перед подлежащим, в отрицании добавь not. При добавлении -ing проверь написание: make → making, run → running, lie → lying.',
+    note: 'Usually и every day часто указывают на привычку. Now и this week часто указывают на процесс или временную ситуацию. Глаголы состояния know, want, need и believe обычно употребляются в Simple. В is working форма working служит причастием, а в enjoys working она называет занятие и служит герундием. Выбор между герундием и инфинитивом разбирается на неделе 12, а причастные обороты на неделе 48.',
+    examples: ['Mila works at a bank, but this week she is working from home.', 'Does he usually drive? No, and he is not driving today.', 'I know the answer.', 'Mila is reading now. She enjoys reading. Reading helps her relax.'],
     practice: [
       ['Nina ___ (cycle) to work every morning.', 'cycles'],
       ['Listen! Someone ___ (knock) at the door.', 'is knocking'],
@@ -17,6 +17,9 @@ const grammarLessons = {
       ['___ Leo start work at nine every day?', 'does'],
       ['Be quiet. I ___ (try) to hear the announcement.', 'am trying'],
       ['She ___ (need) a new passport.', 'needs'],
+      ['Mila is reading now. In this sentence, reading is a ___. (gerund or participle)', ['participle', 'present participle', 'причастие', 'причастие настоящего времени']],
+      ['Mila enjoys reading. In this sentence, reading is a ___. (gerund or participle)', ['gerund', 'герундий']],
+      ['Look! She is ___ (make) lunch now.', 'making'],
     ],
   },
   'Questions / word order': {
@@ -180,7 +183,7 @@ const grammarLessons = {
     ],
   },
   'Gerund / infinitive': {
-    use: 'Для второго действия одни глаголы требуют форму -ing, а другие инфинитив с to. Выбор зависит от первого глагола.',
+    use: 'Герундий называет действие или занятие. Он может быть подлежащим, как в Reading helps me relax, или следовать за глаголом или предлогом. Для второго действия одни глаголы требуют форму -ing, а другие инфинитив с to.',
     form: 'Enjoy, avoid, finish, keep, mind + -ing. Want, decide, hope, need, plan, agree + to + начальная форма. После предлога употребляй -ing: good at drawing, interested in learning.',
     note: 'Запоминай первый глагол вместе с моделью: enjoy doing, decide to do. В модели ask/tell + человек + to do сначала укажи, кого просят или кому говорят.',
     examples: ['I enjoy reading, but I avoid reading on the bus.', 'We decided to stay. We hope to leave tomorrow.', 'She’s interested in learning to cook.'],
@@ -760,9 +763,9 @@ const grammarLessons = {
     ],
   },
   'Participle clauses': {
-    use: 'Причастный оборот компактно выражает фон, причину или предшествующее действие. Форма -ing обычно имеет активное значение, а третья форма пассивное.',
-    form: 'Working… передаёт одновременное активное действие. Built… описывает действие в пассиве. Having + третья форма показывает завершённое действие до основного. Отрицание: Not knowing… . В начале предложения обычно поставь запятую после оборота.',
-    note: 'Подразумеваемое подлежащее оборота должно быть тем же, что и у главного предложения. Walking home, I saw a fox: шёл я, а не лиса.',
+    use: 'Причастный оборот компактно выражает фон, причину или предшествующее действие. Причастие настоящего времени имеет форму -ing и обычно выражает активное действие. Причастие прошедшего времени имеет форму V3, например worked, built или written, и в таком обороте обычно имеет пассивный смысл.',
+    form: 'Working… передаёт одновременное активное действие. Built… описывает действие в пассиве. Having + V3 показывает завершённое действие до основного. Для отрицания поставь not перед причастием. После оборота в начале предложения обычно ставится запятая.',
+    note: 'Время действия определяют основное предложение и контекст. Оборот в начале предложения относится к подлежащему главной части. В Walking home, I saw a fox домой шёл говорящий.',
     examples: ['Walking home, I saw a fox.', 'Built in 1890, the house needs repairs.', 'Having finished the report, Maya sent it to her manager.'],
     practice: [
       ['___ (walk) home, I noticed a new café. (simultaneous action)', 'walking'],
@@ -965,8 +968,9 @@ const grammarLessons = {
 const grammarCards = {
   'Present Simple / Continuous': [
     ['Present Simple', 'Привычки, факты, состояния', 'I/you/we/they + V | he/she/it + V-s', 'Mila *works* at a bank.'],
-    ['Present Continuous', 'Действие сейчас или временная ситуация', 'am / is / are | + V-ing', 'This week she *is working* from home.'],
+    ['Present Continuous', 'Действие сейчас или временная ситуация', 'am / is / are | + причастие с -ing', 'This week she *is working* from home.'],
     ['Вопрос и отрицание', 'В Simple нужен do/does, а в Continuous используется be', 'does + подлежащее + V? | am/is/are + not + V-ing', '*Does* he usually *drive*? He *isn’t driving* today.'],
+    ['Герундий', 'Называет занятие и отвечает на вопрос «что?»', 'enjoy + V-ing | V-ing как подлежащее', 'She enjoys *working* from home. *Working* here is convenient.'],
   ],
   'Questions / word order': [
     ['Вопрос с be', 'Состояние, место или описание', 'am / is / are | + подлежащее | + остальная часть?', '*Are your neighbours* friendly?'],
